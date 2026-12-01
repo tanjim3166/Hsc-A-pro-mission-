@@ -1,0 +1,2590 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hsc A+ Pro Mission — Created by Tanjim</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0e1627;
+      --card: #121c33;
+      --card-2: #172442;
+      --text: #f3f6fc;
+      --muted: #9fb0d0;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    body.daylight {
+      --bg: #f4f7fb;
+      --bg-soft: #eaf0f8;
+      --card: #ffffff;
+      --card-2: #f8faff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --ok: #15803d;
+      --warn: #b45309;
+      --bad: #dc2626;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.12), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px; }
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 12px; object-fit: cover;
+      border: 2px solid var(--accent); background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Buttons & Badges */
+    button, .btn {
+      border: none; border-radius: 11px; padding: 9px 14px; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; transition: transform 0.12s ease, opacity 0.18s ease, background 0.2s ease;
+      font-family: inherit; text-decoration: none;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+    .btn-warn { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; }
+    .btn-ghost { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+    }
+    .badge-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+    body.daylight .badge-ok { color: #15803d; }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    body.daylight .badge-warn { color: #b45309; }
+    .badge-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    body.daylight .badge-bad { color: #dc2626; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card-soft { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    /* Auth Gate */
+    .auth-shell { max-width: 780px; margin: 16px auto; }
+    .gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
+    .gate-choice {
+      padding: 18px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--card-2); cursor: pointer; text-align: left; transition: 0.18s ease;
+    }
+    .gate-choice:hover, .gate-choice.active {
+      border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.92rem; margin-bottom: 10px;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+
+    /* Side-by-side colorful Nav & Quick Bar */
+    .nav-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .nav-btn {
+      padding: 12px 10px; border-radius: 14px; font-weight: 800; font-size: 0.86rem;
+      color: #fff; text-align: center; border: 2px solid transparent;
+    }
+    .nav-btn.active-tab { border-color: #ffffff; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+    .c-blue { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .c-indigo { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .c-emerald { background: linear-gradient(135deg, #059669, #16a34a); }
+    .c-amber { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .c-rose { background: linear-gradient(135deg, #e11d48, #db2777); }
+    .c-cyan { background: linear-gradient(135deg, #0891b2, #0284c7); }
+    .c-violet { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+
+    .quick-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--card-2); font-weight: 800; color: var(--accent); }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    body.daylight tr:nth-child(even) td { background: rgba(15, 23, 42, 0.025); }
+
+    .stat-num { font-size: 1.5rem; font-weight: 900; color: var(--accent); }
+    .msg-box {
+      padding: 10px 12px; border-radius: 12px; margin-top: 10px;
+      font-size: 0.88rem; font-weight: 700;
+    }
+    .msg-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .msg-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    body.daylight .msg-ok { color: #15803d; }
+    body.daylight .msg-bad { color: #dc2626; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      display: flex; align-items: center; justify-content: center; z-index: 999; padding: 14px;
+    }
+    .modal-card {
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .footer-note {
+      text-align: center; color: var(--muted); font-size: 0.84rem;
+      padding: 16px 8px 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" id="topLogoBox">
+          <img id="topLogoImg" src="watermarked_img_16453186834809009866.jpg" alt="Hsc A+ Pro Mission Logo"
+               style="width:100%;height:100%;object-fit:cover;"
+               onerror="this.style.display='none'; var fb = document.getElementById('topSvgFallback'); if (fb) fb.style.display='flex';" />
+          <svg id="topSvgFallback" style="display:none;width:34px;height:34px;" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#38bdf8" stroke-width="3" fill="#0f172a"/>
+            <path d="M16 28L32 18L48 28L32 38L16 28Z" fill="#38bdf8"/>
+            <path d="M22 33V43C22 47 42 47 42 43V33" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Hsc A+ Pro Mission</div>
+          <div class="brand-sub" id="topSubInfo">Created by Tanjim · WhatsApp: 01306371070</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="badge" id="activeSessionBadge">অতিথি / লগ-ইন প্রয়োজন</span>
+        <button class="btn-ghost btn-sm" id="themeToggleBtn" type="button">দিনের আলো / কালো থিম</button>
+        <button class="btn-warn btn-sm hidden" id="logoutBtn" type="button">লগ-আউট</button>
+      </div>
+    </header>
+
+    <!-- AUTH / GATE SCREEN -->
+    <section id="authSection" class="auth-shell">
+      <div class="card">
+        <h1 style="font-size:1.35rem;font-weight:900;margin-bottom:6px;">Hsc A+ Pro Mission</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">
+          নিজের ফোনের Chrome ব্রাউজার থেকে <strong>(i) Admin</strong> অথবা <strong>(ii) User / ব্যবহারকারী</strong> নির্বাচন করুন। সাথে সাথে সাইন-আপ করে ফ্রেন্ড কোড পান অথবা ৬ সংখ্যার PIN দিয়ে লগ-ইন করুন।
+        </p>
+
+        <div class="gate-grid">
+          <div class="gate-choice active" id="gateAdminCard" onclick="selectGateRole('admin')">
+            <div style="font-weight:900;font-size:1.05rem;color:var(--accent);">(i) Admin</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">
+              একক প্রধান Admin সাইন-আপ / লগ-ইন, সেকেন্ড Admin নিয়োগ, পেন্ডিং ইউজার অনুমোদন ও ইউজার PIN দেখা।
+            </div>
+          </div>
+          <div class="gate-choice" id="gateUserCard" onclick="selectGateRole('user')">
+            <div style="font-weight:900;font-size:1.05rem;color:#4ade80;">(ii) User / ব্যবহারকারী</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">
+              নিজের ফোন থেকেই নতুন User সাইন-আপ করে ফ্রেন্ড কোড বুঝে নিন এবং ব্যক্তিগত ৬ সংখ্যার PIN দিয়ে লগ-ইন করুন।
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="adminAuthBox" class="card-soft">
+          <div class="quick-bar">
+            <button type="button" class="btn-primary btn-sm" id="tabAdminLogin" onclick="switchAdminAuthMode('login')">Admin লগ-ইন</button>
+            <button type="button" class="btn-ghost btn-sm" id="tabAdminSignup" onclick="switchAdminAuthMode('signup')">Admin সাইন-আপ</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="openModal('adminRecoveryModal')">পিন রিকভারি</button>
+          </div>
+
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+            <label for="adminLoginUsername">Admin ইউজারনেম</label>
+            <input type="text" id="adminLoginUsername" placeholder="Admin ইউজারনেম লিখুন (যেমন: tanjim)" required />
+            <label for="adminLoginPin">Admin পাসওয়ার্ড / PIN</label>
+            <input type="password" id="adminLoginPin" placeholder="PIN / পাসওয়ার্ড লিখুন" required />
+            <button type="submit" class="btn-primary" style="width:100%;">Admin ড্যাশবোর্ডে প্রবেশ করুন</button>
+          </form>
+
+          <form id="adminSignupForm" class="hidden" onsubmit="handleAdminSignup(event)">
+            <label for="adminSignupName">পূর্ণ নাম</label>
+            <input type="text" id="adminSignupName" placeholder="আপনার নাম লিখুন" required />
+            <label for="adminSignupUsername">Admin ইউজারনেম</label>
+            <input type="text" id="adminSignupUsername" placeholder="একটি ইউজারনেম দিন" required />
+            <label for="adminSignupPin">নতুন Admin পাসওয়ার্ড / PIN (৪+ অঙ্ক)</label>
+            <input type="password" id="adminSignupPin" placeholder="গোপন PIN সেট করুন" required />
+            <button type="submit" class="btn-success" style="width:100%;">Admin সাইন-আপ ও ড্যাশবোর্ডে যান</button>
+          </form>
+        </div>
+
+        <!-- USER PANEL -->
+        <div id="userAuthBox" class="card-soft hidden">
+          <div class="quick-bar">
+            <button type="button" class="btn-success btn-sm" id="tabUserSignup" onclick="switchUserAuthMode('signup')">নতুন User সাইন-আপ</button>
+            <button type="button" class="btn-primary btn-sm" id="tabUserLogin" onclick="switchUserAuthMode('login')">User লগ-ইন (PIN দিয়ে)</button>
+          </div>
+
+          <form id="userSignupForm" onsubmit="handleUserSignup(event)">
+            <div class="grid-2">
+              <div>
+                <label for="uName">পূর্ণ নাম *</label>
+                <input type="text" id="uName" placeholder="আপনার নাম" required />
+              </div>
+              <div>
+                <label for="uUsername">ইউজারনেম *</label>
+                <input type="text" id="uUsername" placeholder="যেমন: rahim_hsc" required />
+              </div>
+              <div>
+                <label for="uCollege">কলেজের নাম *</label>
+                <input type="text" id="uCollege" placeholder="কলেজের নাম" required />
+              </div>
+              <div>
+                <label for="uAddress">বর্তমান ঠিকানা *</label>
+                <input type="text" id="uAddress" placeholder="বর্তমান ঠিকানা" required />
+              </div>
+              <div>
+                <label for="uPhone">ফোন নাম্বার *</label>
+                <input type="tel" id="uPhone" placeholder="01XXXXXXXXX" required />
+              </div>
+              <div>
+                <label for="uPin">নিজস্ব ৬ সংখ্যার PIN *</label>
+                <input type="password" id="uPin" maxlength="6" pattern="[0-9]{6}" placeholder="৬ সংখ্যার PIN (যেমন 123456)" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-success" style="width:100%;">সাইন-আপ করে ফ্রেন্ড কোড ও অ্যাকাউন্ট তৈরি করুন</button>
+          </form>
+
+          <form id="userLoginForm" class="hidden" onsubmit="handleUserLogin(event)">
+            <label for="uLoginIdentifier">ইউজারনেম, নাম বা ফোন নাম্বার</label>
+            <input type="text" id="uLoginIdentifier" placeholder="ইউজারনেম বা ফোন নাম্বার লিখুন" required />
+            <label for="uLoginPin">আপনার ৬ সংখ্যার PIN</label>
+            <input type="password" id="uLoginPin" maxlength="6" pattern="[0-9]{6}" placeholder="৬ সংখ্যার PIN লিখুন" required />
+            <button type="submit" class="btn-primary" style="width:100%;">লগ-ইন করে ড্যাশবোর্ডে যান</button>
+          </form>
+        </div>
+
+        <div id="authFeedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="appSection" class="hidden">
+      <!-- Side-by-Side Colorful Navigation -->
+      <nav class="nav-row" aria-label="মূল মেনু">
+        <button type="button" class="nav-btn c-blue active-tab" data-tab="dashboard" onclick="switchAppTab('dashboard')">ড্যাশবোর্ড ও আইডি</button>
+        <button type="button" class="nav-btn c-indigo" data-tab="routine" onclick="switchAppTab('routine')">৩০ দিনের রুটিন</button>
+        <button type="button" class="nav-btn c-emerald" data-tab="exams" onclick="switchAppTab('exams')">পরীক্ষা ও YouTube</button>
+        <button type="button" class="nav-btn c-amber" data-tab="friends" onclick="switchAppTab('friends')">ফ্রেন্ড ও র‍্যাংক</button>
+        <button type="button" class="nav-btn c-rose" data-tab="mistakes" onclick="switchAppTab('mistakes')">ভুল খাতা</button>
+        <button type="button" class="nav-btn c-cyan" data-tab="ai" onclick="switchAppTab('ai')">মিনি AI সিস্টেম</button>
+        <button type="button" class="nav-btn c-violet hidden" id="adminNavBtn" data-tab="admin" onclick="switchAppTab('admin')">Admin কন্ট্রোল ও পেন্ডিং</button>
+      </nav>
+
+      <!-- Quick Colorful Action Pills -->
+      <div class="quick-bar">
+        <button type="button" class="btn-primary btn-sm" onclick="switchAppTab('dashboard')">আমার আইডি তথ্য</button>
+        <button type="button" class="btn-purple btn-sm" onclick="switchAppTab('routine')">সহজ/কঠিন রুটিন</button>
+        <button type="button" class="btn-success btn-sm" onclick="switchAppTab('exams')">অধ্যায় পরীক্ষা ও CQ/MCQ</button>
+        <button type="button" class="btn-teal btn-sm" onclick="switchAppTab('ai')">মিনি AI সমাধান</button>
+        <button type="button" class="btn-warn btn-sm" onclick="toggleTableViewMode()">টেবিল / কার্ড ভিউ বদলান</button>
+      </div>
+
+      <!-- TAB 1: DASHBOARD & ID INFO -->
+      <section id="tab-dashboard" class="app-tab">
+        <div class="grid-4">
+          <div class="card-soft">
+            <div style="font-size:0.8rem;color:var(--muted);">মোট পরীক্ষালব্ধ মার্কস</div>
+            <div class="stat-num" id="statMarks">0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">পরীক্ষা না দিলে মার্কস ০</div>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:0.8rem;color:var(--muted);">মোট XP পয়েন্ট</div>
+            <div class="stat-num" id="statXp">0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">পরীক্ষা জমার পর যোগ হয়</div>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:0.8rem;color:var(--muted);">সম্পন্ন পরীক্ষা</div>
+            <div class="stat-num" id="statExams">0</div>
+            <div style="font-size:0.78rem;color:var(--muted);">সব অধ্যায়ের রিয়েল স্কোর</div>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:0.8rem;color:var(--muted);">অ্যাকাউন্ট / ফ্রেন্ড কোড</div>
+            <div class="stat-num" style="font-size:1.15rem;" id="statCode">-</div>
+            <div style="font-size:0.78rem;color:var(--muted);" id="statApprovalStatus">স্ট্যাটাস</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">আমার আইডির তথ্য (My ID Profile)</h2>
+            <div id="myProfileDetails" class="card-soft" style="margin-bottom:12px;"></div>
+            <form id="updateProfileForm" onsubmit="handleUpdateProfile(event)">
+              <div class="grid-2">
+                <div>
+                  <label for="editName">নাম</label>
+                  <input type="text" id="editName" required />
+                </div>
+                <div>
+                  <label for="editCollege">কলেজের নাম</label>
+                  <input type="text" id="editCollege" required />
+                </div>
+                <div>
+                  <label for="editAddress">বর্তমান ঠিকানা</label>
+                  <input type="text" id="editAddress" required />
+                </div>
+                <div>
+                  <label for="editPhone">ফোন নাম্বার</label>
+                  <input type="text" id="editPhone" required />
+                </div>
+              </div>
+              <label for="editAvatarUrl">প্রোফাইল ছবির লিংক বা আপলোড (ঐচ্ছিক)</label>
+              <input type="file" id="editAvatarFile" accept="image/*" onchange="handleAvatarFile(event)" />
+              <input type="text" id="editAvatarUrl" placeholder="অথবা ছবির URL দিন" />
+              <button type="submit" class="btn-primary">আইডি তথ্য সংরক্ষণ করুন</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">পিন পরিবর্তন ও সরকারি বিশ্ববিদ্যালয় প্রস্তুতি</h2>
+            <div id="uniSuggestionBox" class="card-soft" style="margin-bottom:14px;"></div>
+
+            <form id="changePinForm" onsubmit="handleChangePin(event)">
+              <label for="currentPinInput">বর্তমান PIN / পাসওয়ার্ড</label>
+              <input type="password" id="currentPinInput" placeholder="বর্তমান PIN দিন" required />
+              <label for="newPinInput">নতুন PIN (ইউজার হলে ৬ সংখ্যা, Admin হলে ৪+ অঙ্ক)</label>
+              <input type="password" id="newPinInput" placeholder="নতুন PIN দিন" required />
+              <button type="submit" class="btn-warn">PIN আপডেট করুন</button>
+            </form>
+            <div id="pinFeedback" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 30-DAY PRIORITY ROUTINE -->
+      <section id="tab-routine" class="app-tab hidden">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:1.15rem;font-weight:900;">৩০ দিনের অগ্রাধিকারভিত্তিক রুটিন (সহজ + কঠিন ভারসাম্যপূর্ণ)</h2>
+              <p style="font-size:0.86rem;color:var(--muted);">
+                HSC ৭ বিষয়ের ১ম ও ২য় পত্রের অধ্যায়গুলো সাজানো; প্রতিটি দিনে সহজ ও কঠিন অধ্যায়ের সমন্বয় রয়েছে। পরীক্ষা দিলে মার্কস ও XP যুক্ত হবে।
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select id="routineDayFilter" style="width:auto;margin:0;" onchange="renderRoutine()">
+                <option value="ALL">সব দিন (Day 1–30)</option>
+              </select>
+              <select id="routineSubjectFilter" style="width:auto;margin:0;" onchange="renderRoutine()">
+                <option value="ALL">সব বিষয়</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="routineCardsGrid" class="grid-2"></div>
+          <div id="routineTableWrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>দিন</th>
+                  <th>বিষয় ও পত্র</th>
+                  <th>অধ্যায়</th>
+                  <th>ধরন</th>
+                  <th>ক্লাস ও পরীক্ষা</th>
+                </tr>
+              </thead>
+              <tbody id="routineTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CHAPTER EXAMS & YOUTUBE -->
+      <section id="tab-exams" class="app-tab hidden">
+        <div class="card">
+          <h2 style="font-size:1.15rem;font-weight:900;margin-bottom:10px;">অধ্যায়ভিত্তিক YouTube ক্লাস (CQ ও MCQ) এবং পরীক্ষা</h2>
+          <div class="grid-3">
+            <div>
+              <label for="examSubjectSelect">বিষয় নির্বাচন করুন</label>
+              <select id="examSubjectSelect" onchange="onExamSubjectChange()"></select>
+            </div>
+            <div>
+              <label for="examChapterSelect">অধ্যায় নির্বাচন করুন</label>
+              <select id="examChapterSelect" onchange="onExamChapterChange()"></select>
+            </div>
+            <div>
+              <label for="examModeSelect">পরীক্ষার ধরন</label>
+              <select id="examModeSelect" onchange="onExamChapterChange()">
+                <option value="MCQ">২৫টি MCQ পরীক্ষা (২৫ মিনিট)</option>
+                <option value="CQ">৭টি বোর্ড CQ (যেকোনো ৫টি · প্রতিটি ১০ নম্বর)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-soft" style="margin-bottom:14px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <strong id="selectedChapterTitle">অধ্যায় লোড হচ্ছে...</strong>
+                <div id="selectedChapterMeta" style="font-size:0.84rem;color:var(--muted);"></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn-danger btn-sm" onclick="launchChapterYouTube('CQ')">CQ YouTube ক্লাস</button>
+                <button type="button" class="btn-rose btn-sm" onclick="launchChapterYouTube('MCQ')">MCQ YouTube ক্লাস</button>
+                <button type="button" class="btn-success btn-sm" onclick="startSelectedExam()">পরীক্ষা শুরু করুন</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="activeExamArea" class="card-soft hidden"></div>
+          <div id="examResultArea" class="card-soft hidden" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FRIENDS & RANKING -->
+      <section id="tab-friends" class="app-tab hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">ফ্রেন্ড কোড দিয়ে রিকোয়েস্ট পাঠান</h2>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+              আপনার কোড: <strong id="myFriendCodeDisplay">-</strong> · প্রধান Admin কোড: <strong>TAN909</strong>
+            </p>
+            <form onsubmit="handleSendFriendRequest(event)">
+              <label for="targetFriendCode">বন্ধুর বা Admin-এর কোড লিখুন</label>
+              <input type="text" id="targetFriendCode" placeholder="যেমন: TAN909 বা HSC-123456" required />
+              <button type="submit" class="btn-primary">ফ্রেন্ড রিকোয়েস্ট পাঠান</button>
+            </form>
+            <div id="friendActionFeedback" class="hidden"></div>
+
+            <h3 style="font-size:1rem;font-weight:800;margin-top:16px;margin-bottom:8px;">আগত ফ্রেন্ড রিকোয়েস্ট (Accept / Reject)</h3>
+            <div id="incomingFriendRequests"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">ফ্রেন্ড ও র‍্যাংকিং বোর্ড</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>র‍্যাংক</th>
+                    <th>নাম ও কোড</th>
+                    <th>মার্কস / XP</th>
+                    <th>স্ট্যাটাস</th>
+                  </tr>
+                </thead>
+                <tbody id="friendLeaderboardBody"></tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:1rem;font-weight:800;margin-top:16px;margin-bottom:8px;">বন্ধুর সাথে মেসেজ</h3>
+            <select id="chatFriendSelect" onchange="renderFriendChat()"></select>
+            <div id="friendChatMessages" class="card-soft" style="max-height:190px;overflow-y:auto;margin-bottom:8px;"></div>
+            <form onsubmit="handleSendFriendChat(event)" style="display:flex;gap:8px;">
+              <input type="text" id="friendChatInput" placeholder="মেসেজ লিখুন..." style="margin:0;" required />
+              <button type="submit" class="btn-success btn-sm">পাঠান</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MISTAKE BANK -->
+      <section id="tab-mistakes" class="app-tab hidden">
+        <div class="card">
+          <h2 style="font-size:1.15rem;font-weight:900;margin-bottom:8px;">ভুল খাতা (Mistake Bank)</h2>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+            পরীক্ষায় যেসব প্রশ্ন ভুল হয়েছে সেগুলো এখানে জমা থাকবে, সাথে সঠিক উত্তর ও “কেন তা হলো” ব্যাখ্যা।
+          </p>
+          <div id="mistakeBankList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MINI AI -->
+      <section id="tab-ai" class="app-tab hidden">
+        <div class="card">
+          <h2 style="font-size:1.15rem;font-weight:900;margin-bottom:8px;">মিনি AI সিস্টেম (লাইন বাই লাইন সমাধান ও সাজেশন)</h2>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+            পদার্থবিজ্ঞান, গণিত, রসায়ন, জীববিজ্ঞান, ICT, বাংলা বা ইংরেজির যেকোনো প্রশ্ন বা সমস্যা লিখুন বা ছবি যুক্ত করুন।
+          </p>
+          <div class="quick-bar">
+            <button type="button" class="btn-ghost btn-sm" onclick="fillAiSample('ভেক্টর ও অন্তরীকরণের সূত্র এবং বোর্ড প্রস্তুতির সাজেশন দিন')">ভেক্টর ও গণিত সাজেশন</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="fillAiSample('গুণগত রসায়ন ও জৈব যৌগের গুরুত্বপূর্ণ টপিক কীভাবে পড়ব?')">রসায়ন প্রস্তুতি</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="fillAiSample('ICT লজিক গেট ও সংখ্যা পদ্ধতি সহজভাবে বুঝিয়ে দিন')">ICT সমাধান</button>
+          </div>
+          <form onsubmit="handleMiniAiAsk(event)">
+            <label for="aiQuestionInput">আপনার প্রশ্ন বা সমস্যা</label>
+            <textarea id="aiQuestionInput" placeholder="প্রশ্ন বা ম্যাথের লাইন লিখুন..." required></textarea>
+            <label for="aiImageInput">সমস্যার ছবি আপলোড (ঐচ্ছিক)</label>
+            <input type="file" id="aiImageInput" accept="image/*" onchange="handleAiImageSelect(event)" />
+            <div id="aiImagePreviewName" style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;"></div>
+            <button type="submit" class="btn-primary">মিনি AI দিয়ে লাইন বাই লাইন সমাধান দেখুন</button>
+          </form>
+          <div id="aiAnswerBox" class="card-soft hidden" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: ADMIN CONTROL & PENDING USERS -->
+      <section id="tab-admin" class="app-tab hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <h2 style="font-size:1.1rem;font-weight:900;margin-bottom:8px;">ক্লাউড স্টোরেজ কনফিগারেশন (ঐচ্ছিক · Firebase Firestore / Realtime DB)</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+            ডিফল্টভাবে অ্যাপটি ব্রাউজারে চলে। আলাদা আলাদা ফোন থেকে সাইন-আপ, ফ্রেন্ড কোড, স্কোর ও Admin ডেটা ক্লাউডে সিঙ্ক করতে চাইলে নিচে আপনার Firebase Config JSON বা URL যুক্ত করে ক্লাউড সিঙ্ক চালু করতে পারেন।
+          </p>
+          <div class="grid-2">
+            <div>
+              <label for="cloudProviderSelect">ক্লাউড স্টোরেজ মাধ্যম</label>
+              <select id="cloudProviderSelect">
+                <option value="none">শুধুমাত্র লোকাল ব্রাউজার স্টোরেজ (ডিফল্ট)</option>
+                <option value="firestore">Cloud Firestore (Firebase v11.6.1)</option>
+                <option value="rtdb">Realtime Database (REST / Firebase)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cloudRoomCodeInput">শেয়ার্ড মিশন রুম / App ID</label>
+              <input type="text" id="cloudRoomCodeInput" placeholder="যেমন: hsc-aplus-mission-2026" />
+            </div>
+          </div>
+          <label for="cloudConfigJsonInput">Firebase Config JSON (যেমন: {"apiKey":"...","projectId":"...","databaseURL":"..."})</label>
+          <textarea id="cloudConfigJsonInput" placeholder='{"apiKey":"YOUR_API_KEY","authDomain":"YOUR_PROJECT.firebaseapp.com","projectId":"YOUR_PROJECT_ID","databaseURL":"https://YOUR_PROJECT-default-rtdb.firebaseio.com"}'></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn-primary btn-sm" onclick="saveCloudStorageConfig()">ক্লাউড সেটিংস সংরক্ষণ করুন</button>
+            <button type="button" class="btn-success btn-sm" onclick="syncCloudStateNow('push')">এখনই ক্লাউডে পাঠান (Push)</button>
+            <button type="button" class="btn-teal btn-sm" onclick="syncCloudStateNow('pull')">ক্লাউড থেকে আনুন (Pull)</button>
+            <span class="badge" id="cloudSyncStatusBadge">স্ট্যাটাস: লোকাল মোড</span>
+          </div>
+          <div id="cloudConfigFeedback" class="hidden"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:900;margin-bottom:10px;">পেন্ডিং ইউজার অনুমোদন (Accept / Reject)</h2>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+              নতুন ইউজার সাইন-আপ করলেই তাদের তথ্য ও ৬ সংখ্যার PIN এখানে পেন্ডিং তালিকায় আসবে। Accept বা Reject করতে পারবেন।
+            </p>
+            <div id="adminPendingUsersList"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.1rem;font-weight:900;margin-bottom:10px;">সেকেন্ড Admin নিয়োগ ও ইউজার তালিকা</h2>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+              প্রধান Admin হিসেবে আপনি যেকোনো ইউজারকে <strong>সেকেন্ড Admin</strong> বানাতে বা সরাতে পারবেন এবং তাদের PIN, মার্কস ও XP দেখতে পারবেন।
+            </p>
+            <div id="adminAllUsersList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- YOUTUBE LAUNCH / FALLBACK MODAL -->
+    <div id="ytModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 id="ytModalTitle" style="font-size:1.05rem;font-weight:900;">YouTube ক্লাস</h3>
+          <button type="button" class="btn-ghost btn-sm" onclick="closeModal('ytModal')">বন্ধ করুন</button>
+        </div>
+        <p id="ytModalDesc" style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;"></p>
+        <div class="card-soft" style="margin-bottom:12px;word-break:break-all;font-size:0.84rem;" id="ytModalUrlText"></div>
+        <div class="quick-bar">
+          <a id="ytDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-danger btn-sm">নতুন ট্যাবে YouTube খুলুন</a>
+          <button type="button" class="btn-primary btn-sm" onclick="copyYtLink()">লিংক কপি করুন</button>
+        </div>
+        <div id="ytCopyStatus" style="font-size:0.8rem;color:#4ade80;margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN RECOVERY MODAL -->
+    <div id="adminRecoveryModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:1.05rem;font-weight:900;">Admin রিকভারি</h3>
+          <button type="button" class="btn-ghost btn-sm" onclick="closeModal('adminRecoveryModal')">বন্ধ করুন</button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+          রিকভারি কোড যাচাই করে নতুন Admin PIN সেট করুন।
+        </p>
+        <form onsubmit="handleAdminRecovery(event)">
+          <label for="recCodeInput">রিকভারি কোড</label>
+          <input type="password" id="recCodeInput" placeholder="রিকভারি কোড লিখুন" required />
+          <label for="recNewPinInput">নতুন Admin PIN</label>
+          <input type="password" id="recNewPinInput" placeholder="নতুন PIN দিন" required />
+          <button type="submit" class="btn-success">PIN রিসেট করুন</button>
+        </form>
+        <div id="recFeedback" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- GENERIC MESSAGE MODAL (REPLACES BROWSER ALERT) -->
+    <div id="noticeModal" class="modal-backdrop hidden">
+      <div class="modal-card" style="max-width:440px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:1.02rem;font-weight:900;">নোটিস</h3>
+          <button type="button" class="btn-ghost btn-sm" onclick="closeModal('noticeModal')">ঠিক আছে</button>
+        </div>
+        <p id="noticeModalText" style="font-size:0.9rem;color:var(--text);"></p>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      Hsc A+ Pro Mission · Created by Tanjim · WhatsApp: 01306371070
+    </footer>
+  </div>
+
+  <script>
+    /* Compatibility-safe helpers for older mobile Chrome builds */
+    var STORAGE_KEY = "HSC_A_PLUS_PRO_MISSION_V2026_STATE";
+    var FIXED_ADMIN_CODE = "TAN909";
+    var ADMIN_RECOVERY_SECRET = "3166";
+    var memoryStore = {};
+
+    function hasItem(arr, predicate) {
+      for (var i = 0; i < arr.length; i++) {
+        if (predicate(arr[i])) return true;
+      }
+      return false;
+    }
+
+    function findItem(arr, predicate) {
+      for (var i = 0; i < arr.length; i++) {
+        if (predicate(arr[i])) return arr[i];
+      }
+      return null;
+    }
+
+    function findIndexItem(arr, predicate) {
+      for (var i = 0; i < arr.length; i++) {
+        if (predicate(arr[i])) return i;
+      }
+      return -1;
+    }
+
+    function filterItems(arr, predicate) {
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        if (predicate(arr[i])) out.push(arr[i]);
+      }
+      return out;
+    }
+
+    function mapItems(arr, mapper) {
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        out.push(mapper(arr[i], i));
+      }
+      return out;
+    }
+
+    function showNotice(msg) {
+      var el = document.getElementById("noticeModalText");
+      if (el) el.textContent = msg;
+      openModal("noticeModal");
+    }
+
+    var SUBJECT_CATALOG = [
+      {
+        id: "phy1", name: "পদার্থবিজ্ঞান ১ম পত্র", diff: "কঠিন", priority: 1,
+        chapters: [
+          "১ম অধ্যায়: ভৌত জগৎ ও পরিমাপ", "২য় অধ্যায়: ভেক্টর", "৩য় অধ্যায়: গতিবিদ্যা",
+          "৪র্থ অধ্যায়: নিউটনিয়ান বলবিদ্যা", "৫ম অধ্যায়: কাজ, শক্তি ও ক্ষমতা", "৬ষ্ঠ অধ্যায়: মহাকর্ষ ও অভিকর্ষ",
+          "৭ম অধ্যায়: পদার্থের গাঠনিক ধর্ম", "৮ম অধ্যায়: পর্যাবৃত্ত গতি", "৯ম অধ্যায়: তরঙ্গ", "১০ম অধ্যায়: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব"
+        ]
+      },
+      {
+        id: "phy2", name: "পদার্থবিজ্ঞান ২য় পত্র", diff: "কঠিন", priority: 2,
+        chapters: [
+          "১ম অধ্যায়: তাপগতিবিদ্যা", "২য় অধ্যায়: স্থির তড়িৎ", "৩য় অধ্যায়: চল তড়িৎ",
+          "৪র্থ অধ্যায়: তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", "৫ম অধ্যায়: তাড়িতচৌম্বক আবেশ ও দিক পরিবর্তী প্রবাহ", "৬ষ্ঠ অধ্যায়: জ্যামিতিক আলোকবিজ্ঞান",
+          "৭ম অধ্যায়: ভৌত আলোকবিজ্ঞান", "৮ম অধ্যায়: আধুনিক পদার্থবিজ্ঞানের সূচনা", "৯ম অধ্যায়: পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "১০ম অধ্যায়: সেমিকন্ডাক্টর ও ইলেকট্রনিক্স"
+        ]
+      },
+      {
+        id: "chem1", name: "রসায়ন ১ম পত্র", diff: "কঠিন", priority: 3,
+        chapters: [
+          "১ম অধ্যায়: ল্যাবরেটরির নিরাপদ ব্যবহার", "২য় অধ্যায়: গুণগত রসায়ন", "৩য় অধ্যায়: মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন",
+          "৪র্থ অধ্যায়: রাসায়নিক পরিবর্তন", "৫ম অধ্যায়: কর্মমুখী রসায়ন"
+        ]
+      },
+      {
+        id: "chem2", name: "রসায়ন ২য় পত্র", diff: "কঠিন", priority: 4,
+        chapters: [
+          "১ম অধ্যায়: পরিবেশ রসায়ন", "২য় অধ্যায়: জৈব রসায়ন", "৩য় অধ্যায়: পরিমাণগত রসায়ন",
+          "৪র্থ অধ্যায়: তড়িৎ রসায়ন", "৫ম অধ্যায়: অর্থনৈতিক রসায়ন"
+        ]
+      },
+      {
+        id: "math1", name: "উচ্চতর গণিত ১ম পত্র", diff: "কঠিন", priority: 5,
+        chapters: [
+          "১ম অধ্যায়: ম্যাট্রিক্স ও নির্ণায়ক", "২য় অধ্যায়: ভেক্টর", "৩য় অধ্যায়: সরলরেখা",
+          "৪র্থ অধ্যায়: বৃত্ত", "৫ম অধ্যায়: বিন্যাস ও সমাবেশ", "৬ষ্ঠ অধ্যায়: ত্রিকোণমিতিক অনুপাত",
+          "৭ম অধ্যায়: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত", "৮ম অধ্যায়: ফাংশন ও ফাংশনের লেখচিত্র", "৯ম অধ্যায়: অন্তরীকরণ", "১০ম অধ্যায়: যোগজীকরণ"
+        ]
+      },
+      {
+        id: "math2", name: "উচ্চতর গণিত ২য় পত্র", diff: "কঠিন", priority: 6,
+        chapters: [
+          "১ম অধ্যায়: বাস্তব সংখ্যা ও অসমতা", "২য় অধ্যায়: যোগাশ্রয়ী প্রোগ্রাম", "৩য় অধ্যায়: জটিল সংখ্যা",
+          "৪র্থ অধ্যায়: বহুপদী ও বহুপদী সমীকরণ", "৫ম অধ্যায়: দ্বিপদী বিস্তৃতি", "৬ষ্ঠ অধ্যায়: কনিক",
+          "৭ম অধ্যায়: বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ", "৮ম অধ্যায়: স্থিতিবিদ্যা", "৯ম অধ্যায়: সমতলে বস্তুকণার গতি", "১০ম অধ্যায়: বিস্তার পরিমাপ ও সম্ভাবনা"
+        ]
+      },
+      {
+        id: "bio1", name: "জীববিজ্ঞান ১ম পত্র (উদ্ভিদবিজ্ঞান)", diff: "সহজ", priority: 7,
+        chapters: [
+          "১ম অধ্যায়: কোষ ও এর গঠন", "২য় অধ্যায়: কোষ বিভাজন", "৩য় অধ্যায়: কোষ রসায়ন",
+          "৪র্থ অধ্যায়: অণুজীব", "৫ম অধ্যায়: শৈবাল ও ছত্রাক", "৬ষ্ঠ অধ্যায়: ব্রায়োফাইটা ও টেরিডোফাইটা",
+          "৭ম অধ্যায়: নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", "৮ম অধ্যায়: টিস্যু ও টিস্যুতন্ত্র", "৯ম অধ্যায়: উদ্ভিদ শারীরতত্ত্ব", "১০ম অধ্যায়: উদ্ভিদ প্রজনন", "১১তম অধ্যায়: জীবপ্রযুক্তি"
+        ]
+      },
+      {
+        id: "bio2", name: "জীববিজ্ঞান ২য় পত্র (প্রাণিবিজ্ঞান)", diff: "সহজ", priority: 8,
+        chapters: [
+          "১ম অধ্যায়: প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", "২য় অধ্যায়: প্রাণীর পরিচিতি", "৩য় অধ্যায়: মানব শারীরতত্ত্ব: পরিপাক ও শোষণ",
+          "৪র্থ অধ্যায়: মানব শারীরতত্ত্ব: রক্ত ও সংবহন", "৫ম অধ্যায়: মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", "৬ষ্ঠ অধ্যায়: মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন",
+          "৭ম অধ্যায়: মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা", "৮ম অধ্যায়: মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ", "৯ম অধ্যায়: মানব জীবনের ধারাবাহিকতা", "১০ম অধ্যায়: মানবদেহের প্রতিরক্ষা", "১১তম অধ্যায়: জিনতত্ত্ব ও বিবর্তন"
+        ]
+      },
+      {
+        id: "ict", name: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", diff: "সহজ", priority: 9,
+        chapters: [
+          "১ম অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", "২য় অধ্যায়: কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "৩য় অধ্যায়: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস",
+          "৪র্থ অধ্যায়: ওয়েব ডিজাইন পরিচিতি এবং HTML", "৫ম অধ্যায়: প্রোগ্রামিং ভাষা", "৬ষ্ঠ অধ্যায়: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"
+        ]
+      },
+      {
+        id: "ban", name: "বাংলা ১ম ও ২য় পত্র", diff: "সহজ", priority: 10,
+        chapters: [
+          "বাংলা ১ম: গদ্য ও প্রবন্ধ", "বাংলা ১ম: কবিতাংশ", "বাংলা ১ম: উপন্যাস ও নাটক",
+          "বাংলা ২য়: উচ্চারণ, বানান ও ব্যাকরণিক শব্দশ্রেণি", "বাংলা ২য়: শব্দ গঠন, বাক্যতত্ত্ব ও অপপ্রয়োগ", "বাংলা ২য়: নির্মিতি ও রচনা"
+        ]
+      },
+      {
+        id: "eng", name: "ইংরেজি ১ম ও ২য় পত্র", diff: "সহজ", priority: 11,
+        chapters: [
+          "English 1st: Seen & Unseen Passage", "English 1st: Guided Writing & Summary", "English 2nd: Grammar (Articles, Prepositions, Modifiers, Connectors)",
+          "English 2nd: Transformation & Punctuation", "English 2nd: Formal Letter, CV & Paragraph"
+        ]
+      }
+    ];
+
+    var BOARDS = ["ঢাকা বোর্ড", "রাজশাহী বোর্ড", "চট্টগ্রাম বোর্ড", "কুমিল্লা বোর্ড", "যশোর বোর্ড", "সিলেট বোর্ড", "বরিশাল বোর্ড", "দিনাজপুর বোর্ড", "ময়মনসিংহ বোর্ড"];
+
+    function createDefaultState() {
+      return {
+        theme: "dark",
+        viewMode: "cards",
+        activeTab: "dashboard",
+        cloudConfig: {
+          provider: "none",
+          roomId: "hsc-aplus-pro-mission",
+          configJson: ""
+        },
+        adminAccount: {
+          name: "Tanjim",
+          username: "tanjim",
+          pin: "3166",
+          code: FIXED_ADMIN_CODE,
+          created: false
+        },
+        users: [],
+        pendingUsers: [],
+        secondAdmins: [],
+        friendRequests: [],
+        friendships: [],
+        messages: [],
+        mistakes: [],
+        session: null
+      };
+    }
+
+    function readRawStorage() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          var v = window.localStorage.getItem(STORAGE_KEY);
+          if (v) return v;
+        }
+      } catch (e) {}
+      return memoryStore[STORAGE_KEY] || null;
+    }
+
+    function writeRawStorage(serialized) {
+      memoryStore[STORAGE_KEY] = serialized;
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        }
+      } catch (e) {}
+    }
+
+    function encodeHashSnapshot(st) {
+      try {
+        var compact = {
+          u: mapItems(st.users || [], function(u) {
+            return {
+              id: u.id, n: u.name, un: u.username, c: u.college, a: u.address,
+              p: u.phone, pin: u.pin, code: u.code, m: u.marks || 0, x: u.xp || 0,
+              ec: u.examsCount || 0, ap: u.approval || "approved"
+            };
+          }),
+          sa: st.secondAdmins || []
+        };
+        var json = JSON.stringify(compact);
+        if (json.length > 12000) return;
+        var b64 = btoa(unescape(encodeURIComponent(json)));
+        if (window && window.location && typeof window.location.replace === "function") {
+          window.location.replace("#reg=" + encodeURIComponent(b64));
+        }
+      } catch (e) {}
+    }
+
+    function decodeHashSnapshot() {
+      try {
+        if (!window || !window.location || !window.location.hash) return null;
+        var h = window.location.hash;
+        var marker = "#reg=";
+        var idx = h.indexOf(marker);
+        if (idx === -1) return null;
+        var encoded = h.substring(idx + marker.length);
+        var b64 = decodeURIComponent(encoded);
+        var json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadState() {
+      var def = createDefaultState();
+      try {
+        var raw = readRawStorage();
+        var merged = def;
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            merged = {
+              theme: parsed.theme || def.theme,
+              viewMode: parsed.viewMode || def.viewMode,
+              activeTab: parsed.activeTab || def.activeTab,
+              cloudConfig: {
+                provider: (parsed.cloudConfig && parsed.cloudConfig.provider) || def.cloudConfig.provider,
+                roomId: (parsed.cloudConfig && parsed.cloudConfig.roomId) || def.cloudConfig.roomId,
+                configJson: (parsed.cloudConfig && parsed.cloudConfig.configJson) || def.cloudConfig.configJson
+              },
+              adminAccount: {
+                name: (parsed.adminAccount && parsed.adminAccount.name) || def.adminAccount.name,
+                username: (parsed.adminAccount && parsed.adminAccount.username) || def.adminAccount.username,
+                pin: (parsed.adminAccount && parsed.adminAccount.pin) || def.adminAccount.pin,
+                code: FIXED_ADMIN_CODE,
+                created: Boolean(parsed.adminAccount && parsed.adminAccount.created)
+              },
+              users: parsed.users && parsed.users.length ? parsed.users : [],
+              pendingUsers: parsed.pendingUsers && parsed.pendingUsers.length ? parsed.pendingUsers : [],
+              secondAdmins: parsed.secondAdmins && parsed.secondAdmins.length ? parsed.secondAdmins : [],
+              friendRequests: parsed.friendRequests && parsed.friendRequests.length ? parsed.friendRequests : [],
+              friendships: parsed.friendships && parsed.friendships.length ? parsed.friendships : [],
+              messages: parsed.messages && parsed.messages.length ? parsed.messages : [],
+              mistakes: parsed.mistakes && parsed.mistakes.length ? parsed.mistakes : [],
+              session: parsed.session || null
+            };
+          }
+        }
+
+        var snap = decodeHashSnapshot();
+        if (snap && snap.u && snap.u.length) {
+          for (var i = 0; i < snap.u.length; i++) {
+            var item = snap.u[i];
+            var exists = findItem(merged.users, function(existing) {
+              return existing.code === item.code || existing.username.toLowerCase() === String(item.un || "").toLowerCase();
+            });
+            if (!exists) {
+              merged.users.push({
+                id: item.id || ("USR-HASH-" + i),
+                name: item.n || "",
+                username: item.un || "",
+                college: item.c || "",
+                address: item.a || "",
+                phone: item.p || "",
+                pin: item.pin || "",
+                code: item.code || generateFallbackCode(i),
+                avatar: "",
+                marks: item.m || 0,
+                xp: item.x || 0,
+                examsCount: item.ec || 0,
+                approval: item.ap || "approved",
+                createdAt: ""
+              });
+            }
+          }
+          if (snap.sa && snap.sa.length) {
+            for (var j = 0; j < snap.sa.length; j++) {
+              if (!hasItem(merged.secondAdmins, function(s) { return s === snap.sa[j]; })) {
+                merged.secondAdmins.push(snap.sa[j]);
+              }
+            }
+          }
+        }
+        return merged;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function generateFallbackCode(seed) {
+      var n = 100000 + ((seed * 7919 + 104729) % 899999);
+      return "HSC-" + n;
+    }
+
+    var state = loadState();
+    var currentExamSession = null;
+    var aiUploadedImageName = "";
+
+    function updateCloudBadge(text) {
+      var badge = document.getElementById("cloudSyncStatusBadge");
+      if (badge) badge.textContent = text;
+    }
+
+    function saveCloudStorageConfig() {
+      var provEl = document.getElementById("cloudProviderSelect");
+      var roomEl = document.getElementById("cloudRoomCodeInput");
+      var cfgEl = document.getElementById("cloudConfigJsonInput");
+      if (!provEl || !roomEl || !cfgEl) return;
+
+      var provider = provEl.value;
+      var roomId = roomEl.value.trim() || "hsc-aplus-pro-mission";
+      var configJson = cfgEl.value.trim();
+
+      if (provider !== "none") {
+        if (!configJson) {
+          showFeedback("cloudConfigFeedback", "ক্লাউড সিঙ্ক চালু করতে Firebase Config JSON দিন।", false);
+          return;
+        }
+        try {
+          var parsedCfg = JSON.parse(configJson);
+          if (!parsedCfg || typeof parsedCfg !== "object") {
+            showFeedback("cloudConfigFeedback", "Firebase Config JSON সঠিক অবজেক্ট নয়।", false);
+            return;
+          }
+          if (provider === "rtdb" && !parsedCfg.databaseURL) {
+            showFeedback("cloudConfigFeedback", "Realtime Database-এর জন্য JSON-এ databaseURL থাকা আবশ্যক।", false);
+            return;
+          }
+          if (provider === "firestore" && !parsedCfg.projectId) {
+            showFeedback("cloudConfigFeedback", "Cloud Firestore-এর জন্য JSON-এ projectId থাকা আবশ্যক।", false);
+            return;
+          }
+        } catch (err) {
+          showFeedback("cloudConfigFeedback", "Firebase Config JSON পার্স করা যায়নি: " + err.message, false);
+          return;
+        }
+      }
+
+      state.cloudConfig = {
+        provider: provider,
+        roomId: roomId,
+        configJson: configJson
+      };
+      saveState();
+      showFeedback("cloudConfigFeedback", "ক্লাউড স্টোরেজ কনফিগারেশন সংরক্ষিত হয়েছে।", true);
+      updateCloudBadge(provider === "none" ? "স্ট্যাটাস: লোকাল মোড" : ("স্ট্যাটাস: " + provider.toUpperCase() + " প্রস্তুত (" + roomId + ")"));
+    }
+
+    function syncCloudStateNow(direction) {
+      var cfgObj = state.cloudConfig || { provider: "none", roomId: "hsc-aplus-pro-mission", configJson: "" };
+      if (!cfgObj.provider || cfgObj.provider === "none") {
+        showFeedback("cloudConfigFeedback", "আগে একটি ক্লাউড মাধ্যম (Firestore বা Realtime DB) নির্বাচন ও সংরক্ষণ করুন।", false);
+        return;
+      }
+
+      var parsedCfg = null;
+      try {
+        parsedCfg = JSON.parse(cfgObj.configJson);
+      } catch (e) {
+        showFeedback("cloudConfigFeedback", "Firebase Config JSON সঠিক নয়।", false);
+        return;
+      }
+
+      var roomKey = encodeURIComponent(cfgObj.roomId || "hsc-aplus-pro-mission");
+      var sharedPayload = {
+        updatedAt: new Date().toISOString(),
+        adminAccount: state.adminAccount,
+        users: state.users,
+        pendingUsers: state.pendingUsers,
+        secondAdmins: state.secondAdmins,
+        friendRequests: state.friendRequests,
+        friendships: state.friendships,
+        messages: state.messages
+      };
+
+      if (cfgObj.provider === "rtdb") {
+        var baseUrl = String(parsedCfg.databaseURL || "").replace(/\/+$/, "");
+        var endpoint = baseUrl + "/artifacts/" + roomKey + "/public/data/mission_state.json";
+        if (parsedCfg.apiKey) {
+          endpoint += "?auth=" + encodeURIComponent(parsedCfg.apiKey);
+        }
+
+        if (direction === "push") {
+          updateCloudBadge("স্ট্যাটাস: RTDB-তে পাঠানো হচ্ছে...");
+          fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(sharedPayload)
+          }).then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            showFeedback("cloudConfigFeedback", "Realtime Database-এ সফলভাবে ডেটা পাঠানো হয়েছে।", true);
+            updateCloudBadge("স্ট্যাটাস: RTDB সিঙ্কড");
+          }).catch(function(err) {
+            showFeedback("cloudConfigFeedback", "RTDB Push ব্যর্থ: " + err.message, false);
+            updateCloudBadge("স্ট্যাটাস: RTDB ত্রুটি");
+          });
+        } else {
+          updateCloudBadge("স্ট্যাটাস: RTDB থেকে আনা হচ্ছে...");
+          fetch(endpoint, { method: "GET" }).then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          }).then(function(remoteData) {
+            if (!remoteData || typeof remoteData !== "object") {
+              showFeedback("cloudConfigFeedback", "ক্লাউডে এখনো কোনো ডেটা পাওয়া যায়নি।", false);
+              updateCloudBadge("স্ট্যাটাস: RTDB খালি");
+              return;
+            }
+            applyRemoteSharedData(remoteData);
+            showFeedback("cloudConfigFeedback", "Realtime Database থেকে ডেটা সফলভাবে সিঙ্ক হয়েছে।", true);
+            updateCloudBadge("স্ট্যাটাস: RTDB সিঙ্কড");
+          }).catch(function(err) {
+            showFeedback("cloudConfigFeedback", "RTDB Pull ব্যর্থ: " + err.message, false);
+            updateCloudBadge("স্ট্যাটাস: RTDB ত্রুটি");
+          });
+        }
+        return;
+      }
+
+      if (cfgObj.provider === "firestore") {
+        var projectId = encodeURIComponent(parsedCfg.projectId);
+        var fsDocUrl = "https://firestore.googleapis.com/v1/projects/" + projectId +
+                       "/databases/(default)/documents/artifacts/" + roomKey +
+                       "/public_data/mission_state" +
+                       (parsedCfg.apiKey ? ("?key=" + encodeURIComponent(parsedCfg.apiKey)) : "");
+
+        if (direction === "push") {
+          updateCloudBadge("স্ট্যাটাস: Firestore-এ পাঠানো হচ্ছে...");
+          var fsBody = {
+            fields: {
+              payloadJson: { stringValue: JSON.stringify(sharedPayload) },
+              updatedAt: { stringValue: sharedPayload.updatedAt }
+            }
+          };
+          fetch(fsDocUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(fsBody)
+          }).then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            showFeedback("cloudConfigFeedback", "Cloud Firestore-এ সফলভাবে ডেটা সংরক্ষিত হয়েছে।", true);
+            updateCloudBadge("স্ট্যাটাস: Firestore সিঙ্কড");
+          }).catch(function(err) {
+            showFeedback("cloudConfigFeedback", "Firestore Push ব্যর্থ: " + err.message, false);
+            updateCloudBadge("স্ট্যাটাস: Firestore ত্রুটি");
+          });
+        } else {
+          updateCloudBadge("স্ট্যাটাস: Firestore থেকে আনা হচ্ছে...");
+          fetch(fsDocUrl, { method: "GET" }).then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          }).then(function(docJson) {
+            var rawPayload = docJson && docJson.fields && docJson.fields.payloadJson && docJson.fields.payloadJson.stringValue;
+            if (!rawPayload) {
+              showFeedback("cloudConfigFeedback", "Firestore ডকুমেন্টে এখনো ডেটা পাওয়া যায়নি।", false);
+              updateCloudBadge("স্ট্যাটাস: Firestore খালি");
+              return;
+            }
+            applyRemoteSharedData(JSON.parse(rawPayload));
+            showFeedback("cloudConfigFeedback", "Cloud Firestore থেকে ডেটা সফলভাবে সিঙ্ক হয়েছে।", true);
+            updateCloudBadge("স্ট্যাটাস: Firestore সিঙ্কড");
+          }).catch(function(err) {
+            showFeedback("cloudConfigFeedback", "Firestore Pull ব্যর্থ: " + err.message, false);
+            updateCloudBadge("স্ট্যাটাস: Firestore ত্রুটি");
+          });
+        }
+      }
+    }
+
+    function applyRemoteSharedData(remote) {
+      if (!remote || typeof remote !== "object") return;
+      if (remote.adminAccount && remote.adminAccount.pin) {
+        state.adminAccount = {
+          name: remote.adminAccount.name || state.adminAccount.name,
+          username: remote.adminAccount.username || state.adminAccount.username,
+          pin: remote.adminAccount.pin,
+          code: FIXED_ADMIN_CODE,
+          created: Boolean(remote.adminAccount.created)
+        };
+      }
+      if (remote.users && remote.users.length) {
+        state.users = remote.users;
+      }
+      if (remote.pendingUsers) {
+        state.pendingUsers = remote.pendingUsers;
+      }
+      if (remote.secondAdmins) {
+        state.secondAdmins = remote.secondAdmins;
+      }
+      if (remote.friendRequests) {
+        state.friendRequests = remote.friendRequests;
+      }
+      if (remote.friendships) {
+        state.friendships = remote.friendships;
+      }
+      if (remote.messages) {
+        state.messages = remote.messages;
+      }
+      saveState();
+      renderAllWorkspace();
+    }
+
+    function saveState() {
+      try {
+        var serialized = JSON.stringify(state);
+        writeRawStorage(serialized);
+        encodeHashSnapshot(state);
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      if (state.theme === "daylight") {
+        document.body.classList.add("daylight");
+      } else {
+        document.body.classList.remove("daylight");
+      }
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", function() {
+      state.theme = state.theme === "dark" ? "daylight" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    function showFeedback(elId, text, isOk) {
+      var el = document.getElementById(elId);
+      if (!el) return;
+      el.className = "msg-box " + (isOk ? "msg-ok" : "msg-bad");
+      el.textContent = text;
+      el.classList.remove("hidden");
+    }
+
+    function hideFeedback(elId) {
+      var el = document.getElementById(elId);
+      if (el) el.classList.add("hidden");
+    }
+
+    function openModal(id) {
+      var m = document.getElementById(id);
+      if (m) m.classList.remove("hidden");
+    }
+    function closeModal(id) {
+      var m = document.getElementById(id);
+      if (m) m.classList.add("hidden");
+    }
+
+    function selectGateRole(role) {
+      hideFeedback("authFeedback");
+      var isAdmin = role === "admin";
+      document.getElementById("gateAdminCard").classList.toggle("active", isAdmin);
+      document.getElementById("gateUserCard").classList.toggle("active", !isAdmin);
+      document.getElementById("adminAuthBox").classList.toggle("hidden", !isAdmin);
+      document.getElementById("userAuthBox").classList.toggle("hidden", isAdmin);
+    }
+
+    function switchAdminAuthMode(mode) {
+      hideFeedback("authFeedback");
+      var isLogin = mode === "login";
+      document.getElementById("adminLoginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("adminSignupForm").classList.toggle("hidden", isLogin);
+      document.getElementById("tabAdminLogin").className = isLogin ? "btn-primary btn-sm" : "btn-ghost btn-sm";
+      document.getElementById("tabAdminSignup").className = !isLogin ? "btn-success btn-sm" : "btn-ghost btn-sm";
+    }
+
+    function switchUserAuthMode(mode) {
+      hideFeedback("authFeedback");
+      var isSignup = mode === "signup";
+      document.getElementById("userSignupForm").classList.toggle("hidden", !isSignup);
+      document.getElementById("userLoginForm").classList.toggle("hidden", isSignup);
+      document.getElementById("tabUserSignup").className = isSignup ? "btn-success btn-sm" : "btn-ghost btn-sm";
+      document.getElementById("tabUserLogin").className = !isSignup ? "btn-primary btn-sm" : "btn-ghost btn-sm";
+    }
+
+    function handleAdminSignup(e) {
+      e.preventDefault();
+      var name = document.getElementById("adminSignupName").value.trim();
+      var username = document.getElementById("adminSignupUsername").value.trim();
+      var pin = document.getElementById("adminSignupPin").value.trim();
+      if (pin.length < 4) {
+        showFeedback("authFeedback", "Admin PIN অন্তত ৪ অঙ্কের হতে হবে।", false);
+        return;
+      }
+      state.adminAccount = {
+        name: name || "Tanjim",
+        username: username || "tanjim",
+        pin: pin,
+        code: FIXED_ADMIN_CODE,
+        created: true
+      };
+      state.session = { role: "admin", key: "PRIMARY_ADMIN" };
+      saveState();
+      enterWorkspace();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      var usernameInput = document.getElementById("adminLoginUsername").value.trim();
+      var pinInput = document.getElementById("adminLoginPin").value.trim();
+
+      var validUser = usernameInput.toLowerCase() === String(state.adminAccount.username || "tanjim").toLowerCase();
+      var validPin = pinInput === String(state.adminAccount.pin || "3166");
+
+      if (validUser && validPin) {
+        state.session = { role: "admin", key: "PRIMARY_ADMIN" };
+        saveState();
+        enterWorkspace();
+      } else {
+        showFeedback("authFeedback", "Admin ইউজারনেম বা PIN সঠিক নয়।", false);
+      }
+    }
+
+    function handleAdminRecovery(e) {
+      e.preventDefault();
+      var rec = document.getElementById("recCodeInput").value.trim();
+      var newPin = document.getElementById("recNewPinInput").value.trim();
+      if (rec !== ADMIN_RECOVERY_SECRET) {
+        showFeedback("recFeedback", "রিকভারি কোড সঠিক নয়।", false);
+        return;
+      }
+      if (newPin.length < 4) {
+        showFeedback("recFeedback", "নতুন PIN অন্তত ৪ অঙ্কের হতে হবে।", false);
+        return;
+      }
+      state.adminAccount.pin = newPin;
+      saveState();
+      showFeedback("recFeedback", "নতুন Admin PIN সফলভাবে সেট হয়েছে। এখন লগ-ইন করুন।", true);
+      setTimeout(function() { closeModal("adminRecoveryModal"); }, 900);
+    }
+
+    function generateUniqueFriendCode() {
+      var code = "";
+      var attempt = 0;
+      do {
+        attempt++;
+        var num = Math.floor(100000 + Math.random() * 900000);
+        code = "HSC-" + num;
+      } while (
+        code === FIXED_ADMIN_CODE ||
+        hasItem(state.users, function(u) { return u.code === code; }) ||
+        hasItem(state.pendingUsers, function(p) { return p.code === code; }) ||
+        attempt > 25
+      );
+      return code;
+    }
+
+    function handleUserSignup(e) {
+      e.preventDefault();
+      var name = document.getElementById("uName").value.trim();
+      var username = document.getElementById("uUsername").value.trim();
+      var college = document.getElementById("uCollege").value.trim();
+      var address = document.getElementById("uAddress").value.trim();
+      var phone = document.getElementById("uPhone").value.trim();
+      var pin = document.getElementById("uPin").value.trim();
+
+      if (!/^\d{6}$/.test(pin)) {
+        showFeedback("authFeedback", "ব্যবহারকারীর PIN অবশ্যই ৬ সংখ্যার হতে হবে।", false);
+        return;
+      }
+      var pinTaken = hasItem(state.users, function(u) { return u.pin === pin; }) ||
+                     hasItem(state.pendingUsers, function(p) { return p.pin === pin; });
+      if (pinTaken) {
+        showFeedback("authFeedback", "এই ৬ সংখ্যার PIN অন্য একজনের সাথে মিলে গেছে, ভিন্ন ৬ সংখ্যার PIN দিন।", false);
+        return;
+      }
+      var userTaken = hasItem(state.users, function(u) { return u.username.toLowerCase() === username.toLowerCase(); }) ||
+                      hasItem(state.pendingUsers, function(p) { return p.username.toLowerCase() === username.toLowerCase(); });
+      if (userTaken) {
+        showFeedback("authFeedback", "এই ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হয়েছে, অন্য ইউজারনেম দিন।", false);
+        return;
+      }
+
+      var newUser = {
+        id: "USR-" + (new Date().getTime()) + "-" + Math.floor(Math.random() * 900 + 100),
+        name: name,
+        username: username,
+        college: college,
+        address: address,
+        phone: phone,
+        pin: pin,
+        code: generateUniqueFriendCode(),
+        avatar: "",
+        marks: 0,
+        xp: 0,
+        examsCount: 0,
+        approval: "approved",
+        createdAt: new Date().toLocaleString("bn-BD")
+      };
+
+      state.users.push(newUser);
+      state.session = { role: "user", key: newUser.id };
+      saveState();
+      document.getElementById("userSignupForm").reset();
+      enterWorkspace();
+      showNotice("সাইন-আপ সফল হয়েছে! আপনার ফ্রেন্ড কোড: " + newUser.code + " এবং ৬ সংখ্যার PIN দিয়ে ভবিষ্যতে যেকোনো সময় লগ-ইন করতে পারবেন।");
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      var ident = document.getElementById("uLoginIdentifier").value.trim().toLowerCase();
+      var pin = document.getElementById("uLoginPin").value.trim();
+
+      var matched = findItem(state.users, function(u) {
+        var idMatch = u.username.toLowerCase() === ident ||
+                        u.name.toLowerCase() === ident ||
+                        u.phone.toLowerCase() === ident;
+        return idMatch && u.pin === pin;
+      });
+
+      if (!matched) {
+        showFeedback("authFeedback", "ইউজার তথ্য বা ৬ সংখ্যার PIN ভুল হয়েছে। সঠিক PIN দিন।", false);
+        return;
+      }
+
+      if (matched.approval === "rejected") {
+        showFeedback("authFeedback", "এই ID-টি Admin কর্তৃক Reject করা হয়েছে।", false);
+        return;
+      }
+
+      state.session = { role: "user", key: matched.id };
+      saveState();
+      enterWorkspace();
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+      state.session = null;
+      saveState();
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("activeSessionBadge").textContent = "অতিথি / লগ-ইন প্রয়োজন";
+      hideFeedback("authFeedback");
+    });
+
+    function getCurrentActor() {
+      if (!state.session) return null;
+      if (state.session.role === "admin") {
+        return {
+          role: "admin",
+          isPrimaryAdmin: true,
+          isSecondAdmin: false,
+          id: "PRIMARY_ADMIN",
+          name: state.adminAccount.name || "Tanjim",
+          username: state.adminAccount.username || "tanjim",
+          code: FIXED_ADMIN_CODE,
+          college: "Admin Panel",
+          address: "Bangladesh",
+          phone: "01306371070",
+          pin: state.adminAccount.pin || "3166",
+          avatar: "",
+          marks: 0,
+          xp: 0,
+          examsCount: 0,
+          approval: "approved"
+        };
+      }
+      var u = findItem(state.users, function(item) { return item.id === state.session.key; });
+      if (!u) return null;
+      var isSecond = hasItem(state.secondAdmins, function(s) { return s === u.username; });
+      return {
+        id: u.id,
+        name: u.name,
+        username: u.username,
+        college: u.college,
+        address: u.address,
+        phone: u.phone,
+        pin: u.pin,
+        code: u.code,
+        avatar: u.avatar,
+        marks: u.marks || 0,
+        xp: u.xp || 0,
+        examsCount: u.examsCount || 0,
+        approval: u.approval || "approved",
+        role: isSecond ? "second_admin" : "user",
+        isPrimaryAdmin: false,
+        isSecondAdmin: isSecond
+      };
+    }
+
+    function enterWorkspace() {
+      var actor = getCurrentActor();
+      if (!actor) return;
+
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      var roleLabel = actor.isPrimaryAdmin ? "Admin" : (actor.isSecondAdmin ? "Second Admin" : "User");
+      document.getElementById("activeSessionBadge").textContent = actor.name + " (" + roleLabel + ")";
+
+      var showAdminTab = actor.isPrimaryAdmin || actor.isSecondAdmin;
+      document.getElementById("adminNavBtn").classList.toggle("hidden", !showAdminTab);
+
+      initExamDropdowns();
+      initRoutineFilters();
+      renderAllWorkspace();
+      switchAppTab(state.activeTab || "dashboard");
+    }
+
+    function switchAppTab(tabName) {
+      var actor = getCurrentActor();
+      if (!actor) return;
+      if (tabName === "admin" && !actor.isPrimaryAdmin && !actor.isSecondAdmin) {
+        tabName = "dashboard";
+      }
+      state.activeTab = tabName;
+      saveState();
+
+      var tabs = document.querySelectorAll(".app-tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.add("hidden");
+      var target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      var navs = document.querySelectorAll(".nav-btn");
+      for (var j = 0; j < navs.length; j++) {
+        navs[j].classList.toggle("active-tab", navs[j].getAttribute("data-tab") === tabName);
+      }
+    }
+
+    function toggleTableViewMode() {
+      state.viewMode = state.viewMode === "cards" ? "table" : "cards";
+      saveState();
+      renderRoutine();
+    }
+
+    function renderAllWorkspace() {
+      renderDashboard();
+      renderRoutine();
+      onExamChapterChange();
+      renderFriendsAndLeaderboard();
+      renderFriendChat();
+      renderMistakeBank();
+      renderAdminPanel();
+    }
+
+    function renderDashboard() {
+      var actor = getCurrentActor();
+      if (!actor) return;
+
+      document.getElementById("statMarks").textContent = actor.marks || 0;
+      document.getElementById("statXp").textContent = actor.xp || 0;
+      document.getElementById("statExams").textContent = actor.examsCount || 0;
+      document.getElementById("statCode").textContent = actor.code;
+
+      var statusBadge = actor.isPrimaryAdmin
+        ? "প্রধান Admin"
+        : (actor.approval === "approved" ? "সক্রিয় (Active)" : (actor.approval === "rejected" ? "প্রত্যাখ্যাত (Rejected)" : "পেন্ডিং অনুমোদন"));
+      document.getElementById("statApprovalStatus").textContent = statusBadge;
+
+      var avatarHtml = actor.avatar
+        ? '<img src="' + escapeHtml(actor.avatar) + '" alt="Profile" style="width:54px;height:54px;border-radius:12px;object-fit:cover;border:2px solid var(--accent);" />'
+        : '<div style="width:54px;height:54px;border-radius:12px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);border:1px solid var(--border);">ID</div>';
+
+      document.getElementById("myProfileDetails").innerHTML =
+        '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">' +
+          avatarHtml +
+          '<div>' +
+            '<div style="font-weight:900;font-size:1.05rem;">' + escapeHtml(actor.name) + ' <span class="badge">' + escapeHtml(actor.code) + '</span></div>' +
+            '<div style="font-size:0.84rem;color:var(--muted);">ইউজারনেম: ' + escapeHtml(actor.username) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:0.88rem;">' +
+          '<div><strong>কলেজ:</strong> ' + escapeHtml(actor.college || "-") + '</div>' +
+          '<div><strong>বর্তমান ঠিকানা:</strong> ' + escapeHtml(actor.address || "-") + '</div>' +
+          '<div><strong>ফোন:</strong> ' + escapeHtml(actor.phone || "-") + '</div>' +
+        '</div>';
+
+      document.getElementById("editName").value = actor.name || "";
+      document.getElementById("editCollege").value = actor.college || "";
+      document.getElementById("editAddress").value = actor.address || "";
+      document.getElementById("editPhone").value = actor.phone || "";
+      document.getElementById("editAvatarUrl").value = actor.avatar || "";
+
+      var avg = actor.examsCount > 0 ? (actor.marks / actor.examsCount).toFixed(1) : 0;
+      var uniText = "এখনো কোনো পরীক্ষা জমা দেওয়া হয়নি। পরীক্ষা দিয়ে স্কোর তৈরি করলে আপনার যোগ্য সরকারি বিশ্ববিদ্যালয়ের সাজেশন আপডেট হবে।";
+      if (actor.examsCount > 0 && avg >= 75) {
+        uniText = "আপনার গড় স্কোর " + avg + "। এই ধারাবাহিকতা ধরে রাখলে শীর্ষ সরকারি বিশ্ববিদ্যালয়, বিজ্ঞান ও প্রযুক্তি বা প্রকৌশল বিশ্ববিদ্যালয়ের জন্য শক্ত প্রস্তুতি তৈরি হবে।";
+      } else if (actor.examsCount > 0 && avg >= 50) {
+        uniText = "আপনার গড় স্কোর " + avg + "। সরকারি সাধারণ ও বিজ্ঞান-প্রযুক্তি বিশ্ববিদ্যালয়ের পাশাপাশি ভুল খাতা রিভিশন করলে স্কোর আরও বাড়বে।";
+      } else if (actor.examsCount > 0) {
+        uniText = "আপনার গড় স্কোর " + avg + "। নিয়মিত অধ্যায়ভিত্তিক MCQ ও CQ পরীক্ষা দিয়ে বেসিক ও নম্বর বাড়ানোর ওপর গুরুত্ব দিন।";
+      }
+
+      document.getElementById("uniSuggestionBox").innerHTML =
+        '<div style="font-weight:800;margin-bottom:4px;">সরকারি বিশ্ববিদ্যালয় প্রস্তুতি আপডেট</div>' +
+        '<div style="font-size:0.86rem;color:var(--muted);">' + uniText + '</div>';
+    }
+
+    function handleAvatarFile(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        document.getElementById("editAvatarUrl").value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleUpdateProfile(e) {
+      e.preventDefault();
+      var actor = getCurrentActor();
+      if (!actor) return;
+      var name = document.getElementById("editName").value.trim();
+      var college = document.getElementById("editCollege").value.trim();
+      var address = document.getElementById("editAddress").value.trim();
+      var phone = document.getElementById("editPhone").value.trim();
+      var avatar = document.getElementById("editAvatarUrl").value.trim();
+
+      if (actor.isPrimaryAdmin) {
+        state.adminAccount.name = name;
+        state.adminAccount.college = college;
+        state.adminAccount.address = address;
+        state.adminAccount.phone = phone;
+      } else {
+        var idx = findIndexItem(state.users, function(u) { return u.id === actor.id; });
+        if (idx !== -1) {
+          state.users[idx].name = name;
+          state.users[idx].college = college;
+          state.users[idx].address = address;
+          state.users[idx].phone = phone;
+          state.users[idx].avatar = avatar;
+        }
+        var pIdx = findIndexItem(state.pendingUsers, function(u) { return u.id === actor.id; });
+        if (pIdx !== -1) {
+          state.pendingUsers[pIdx].name = name;
+          state.pendingUsers[pIdx].college = college;
+          state.pendingUsers[pIdx].address = address;
+          state.pendingUsers[pIdx].phone = phone;
+          state.pendingUsers[pIdx].avatar = avatar;
+        }
+      }
+      saveState();
+      renderAllWorkspace();
+      document.getElementById("activeSessionBadge").textContent = name + " (" + (actor.isPrimaryAdmin ? "Admin" : "User") + ")";
+    }
+
+    function handleChangePin(e) {
+      e.preventDefault();
+      var actor = getCurrentActor();
+      if (!actor) return;
+      var cur = document.getElementById("currentPinInput").value.trim();
+      var next = document.getElementById("newPinInput").value.trim();
+
+      if (cur !== actor.pin) {
+        showFeedback("pinFeedback", "বর্তমান PIN সঠিক নয়।", false);
+        return;
+      }
+      if (!actor.isPrimaryAdmin && !/^\d{6}$/.test(next)) {
+        showFeedback("pinFeedback", "User PIN অবশ্যই ৬ সংখ্যার হতে হবে।", false);
+        return;
+      }
+      if (actor.isPrimaryAdmin && next.length < 4) {
+        showFeedback("pinFeedback", "Admin PIN অন্তত ৪ অঙ্কের হতে হবে।", false);
+        return;
+      }
+
+      if (actor.isPrimaryAdmin) {
+        state.adminAccount.pin = next;
+      } else {
+        var idx = findIndexItem(state.users, function(u) { return u.id === actor.id; });
+        if (idx !== -1) state.users[idx].pin = next;
+        var pIdx = findIndexItem(state.pendingUsers, function(u) { return u.id === actor.id; });
+        if (pIdx !== -1) state.pendingUsers[pIdx].pin = next;
+      }
+      saveState();
+      document.getElementById("changePinForm").reset();
+      showFeedback("pinFeedback", "PIN সফলভাবে পরিবর্তন হয়েছে।", true);
+      renderAdminPanel();
+    }
+
+    /* 30-DAY ROUTINE (BALANCED EASY + HARD) */
+    function buildRoutineEntries() {
+      var hardSubjects = filterItems(SUBJECT_CATALOG, function(s) { return s.diff === "কঠিন"; });
+      var easySubjects = filterItems(SUBJECT_CATALOG, function(s) { return s.diff === "সহজ"; });
+      var hardPool = [];
+      var easyPool = [];
+
+      var maxHardLen = 0;
+      for (var a = 0; a < hardSubjects.length; a++) {
+        if (hardSubjects[a].chapters.length > maxHardLen) maxHardLen = hardSubjects[a].chapters.length;
+      }
+      for (var c = 0; c < maxHardLen; c++) {
+        for (var i = 0; i < hardSubjects.length; i++) {
+          if (hardSubjects[i].chapters[c]) {
+            hardPool.push({ subId: hardSubjects[i].id, subName: hardSubjects[i].name, chapter: hardSubjects[i].chapters[c], diff: "কঠিন" });
+          }
+        }
+      }
+
+      var maxEasyLen = 0;
+      for (var b = 0; b < easySubjects.length; b++) {
+        if (easySubjects[b].chapters.length > maxEasyLen) maxEasyLen = easySubjects[b].chapters.length;
+      }
+      for (var d = 0; d < maxEasyLen; d++) {
+        for (var j = 0; j < easySubjects.length; j++) {
+          if (easySubjects[j].chapters[d]) {
+            easyPool.push({ subId: easySubjects[j].id, subName: easySubjects[j].name, chapter: easySubjects[j].chapters[d], diff: "সহজ" });
+          }
+        }
+      }
+
+      var days = [];
+      var hIdx = 0;
+      var eIdx = 0;
+      for (var day = 1; day <= 30; day++) {
+        var items = [];
+        if (hardPool.length > 0) {
+          var hp = hardPool[hIdx % hardPool.length];
+          items.push({ subId: hp.subId, subName: hp.subName, chapter: hp.chapter, diff: hp.diff, day: day });
+          hIdx++;
+        }
+        if (easyPool.length > 0) {
+          var ep = easyPool[eIdx % easyPool.length];
+          items.push({ subId: ep.subId, subName: ep.subName, chapter: ep.chapter, diff: ep.diff, day: day });
+          eIdx++;
+        }
+        if (day % 2 === 0 && hardPool.length > 0) {
+          var hp2 = hardPool[hIdx % hardPool.length];
+          items.push({ subId: hp2.subId, subName: hp2.subName, chapter: hp2.chapter, diff: hp2.diff, day: day });
+          hIdx++;
+        } else if (easyPool.length > 0) {
+          var ep2 = easyPool[eIdx % easyPool.length];
+          items.push({ subId: ep2.subId, subName: ep2.subName, chapter: ep2.chapter, diff: ep2.diff, day: day });
+          eIdx++;
+        }
+        days.push({ day: day, items: items });
+      }
+      return days;
+    }
+
+    var ROUTINE_30_DAYS = buildRoutineEntries();
+
+    function initRoutineFilters() {
+      var daySel = document.getElementById("routineDayFilter");
+      var subSel = document.getElementById("routineSubjectFilter");
+      var dayOpts = ['<option value="ALL">সব দিন (Day 1–30)</option>'];
+      for (var d = 1; d <= 30; d++) {
+        dayOpts.push('<option value="' + d + '">Day ' + d + '</option>');
+      }
+      daySel.innerHTML = dayOpts.join("");
+
+      var subOpts = ['<option value="ALL">সব বিষয়</option>'];
+      for (var s = 0; s < SUBJECT_CATALOG.length; s++) {
+        subOpts.push('<option value="' + SUBJECT_CATALOG[s].id + '">' + SUBJECT_CATALOG[s].name + '</option>');
+      }
+      subSel.innerHTML = subOpts.join("");
+    }
+
+    function renderRoutine() {
+      var dayVal = document.getElementById("routineDayFilter").value;
+      var subVal = document.getElementById("routineSubjectFilter").value;
+      var cardsGrid = document.getElementById("routineCardsGrid");
+      var tableWrap = document.getElementById("routineTableWrap");
+      var tableBody = document.getElementById("routineTableBody");
+
+      var filteredDays = [];
+      for (var i = 0; i < ROUTINE_30_DAYS.length; i++) {
+        var dObj = ROUTINE_30_DAYS[i];
+        if (dayVal !== "ALL" && String(dObj.day) !== dayVal) continue;
+        var matchedItems = filterItems(dObj.items, function(it) {
+          return subVal === "ALL" || it.subId === subVal;
+        });
+        if (matchedItems.length > 0) {
+          filteredDays.push({ day: dObj.day, items: matchedItems });
+        }
+      }
+
+      if (state.viewMode === "table") {
+        cardsGrid.classList.add("hidden");
+        tableWrap.classList.remove("hidden");
+        var rows = [];
+        for (var r = 0; r < filteredDays.length; r++) {
+          var fd = filteredDays[r];
+          for (var k = 0; k < fd.items.length; k++) {
+            var it = fd.items[k];
+            var tagClass = it.diff === "কঠিন" ? "badge-warn" : "badge-ok";
+            rows.push(
+              '<tr>' +
+                '<td><strong>Day ' + fd.day + '</strong></td>' +
+                '<td>' + escapeHtml(it.subName) + '</td>' +
+                '<td>' + escapeHtml(it.chapter) + '</td>' +
+                '<td><span class="badge ' + tagClass + '">' + it.diff + '</span></td>' +
+                '<td>' +
+                  '<button type="button" class="btn-danger btn-sm" onclick="launchYtDirect(\'' + escapeJs(it.subName) + '\', \'' + escapeJs(it.chapter) + '\', \'CQ\', \'' + escapeJs(it.subId) + '\')">CQ</button> ' +
+                  '<button type="button" class="btn-rose btn-sm" onclick="launchYtDirect(\'' + escapeJs(it.subName) + '\', \'' + escapeJs(it.chapter) + '\', \'MCQ\', \'' + escapeJs(it.subId) + '\')">MCQ</button> ' +
+                  '<button type="button" class="btn-success btn-sm" onclick="jumpToExam(\'' + escapeJs(it.subId) + '\', \'' + escapeJs(it.chapter) + '\')">পরীক্ষা</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }
+        }
+        tableBody.innerHTML = rows.join("");
+        return;
+      }
+
+      tableWrap.classList.add("hidden");
+      cardsGrid.classList.remove("hidden");
+
+      var cardsHtml = [];
+      for (var c = 0; c < filteredDays.length; c++) {
+        var dayEntry = filteredDays[c];
+        var itemBlocks = [];
+        for (var m = 0; m < dayEntry.items.length; m++) {
+          var item = dayEntry.items[m];
+          var badgeCls = item.diff === "কঠিন" ? "badge-warn" : "badge-ok";
+          itemBlocks.push(
+            '<div class="card-soft" style="margin-bottom:8px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
+                '<strong style="font-size:0.9rem;">' + escapeHtml(item.subName) + '</strong>' +
+                '<span class="badge ' + badgeCls + '">' + item.diff + '</span>' +
+              '</div>' +
+              '<div style="font-size:0.86rem;margin-bottom:8px;">' + escapeHtml(item.chapter) + '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                '<button type="button" class="btn-danger btn-sm" onclick="launchYtDirect(\'' + escapeJs(item.subName) + '\', \'' + escapeJs(item.chapter) + '\', \'CQ\', \'' + escapeJs(item.subId) + '\')">CQ YouTube</button>' +
+                '<button type="button" class="btn-rose btn-sm" onclick="launchYtDirect(\'' + escapeJs(item.subName) + '\', \'' + escapeJs(item.chapter) + '\', \'MCQ\', \'' + escapeJs(item.subId) + '\')">MCQ YouTube</button>' +
+                '<button type="button" class="btn-success btn-sm" onclick="jumpToExam(\'' + escapeJs(item.subId) + '\', \'' + escapeJs(item.chapter) + '\')">পরীক্ষা দিন</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        cardsHtml.push(
+          '<div class="card-soft">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+              '<span class="badge badge-ok" style="font-size:0.85rem;">Day ' + dayEntry.day + '</span>' +
+              '<span style="font-size:0.78rem;color:var(--muted);">সহজ + কঠিন ভারসাম্য</span>' +
+            '</div>' +
+            itemBlocks.join("") +
+          '</div>'
+        );
+      }
+      cardsGrid.innerHTML = cardsHtml.join("");
+    }
+
+    function jumpToExam(subId, chapter) {
+      switchAppTab("exams");
+      document.getElementById("examSubjectSelect").value = subId;
+      onExamSubjectChange();
+      document.getElementById("examChapterSelect").value = chapter;
+      onExamChapterChange();
+    }
+
+    /* YOUTUBE LAUNCHER + FALLBACK MODAL */
+    var CHAPTER_YT_DIRECT_MAP = {
+      "phy1|১ম অধ্যায়: ভৌত জগৎ ও পরিমাপ": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Chapter+1+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Chapter+1+MCQ+class"
+      },
+      "phy1|২য় অধ্যায়: ভেক্টর": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Vector+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Vector+MCQ+class"
+      },
+      "phy1|৩য় অধ্যায়: গতিবিদ্যা": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Dynamics+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Dynamics+MCQ+class"
+      },
+      "phy1|৪র্থ অধ্যায়: নিউটনিয়ান বলবিদ্যা": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Newtonian+Mechanics+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Physics+1st+Paper+Newtonian+Mechanics+MCQ+class"
+      },
+      "chem1|২য় অধ্যায়: গুণগত রসায়ন": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Chemistry+1st+Paper+Qualitative+Chemistry+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Chemistry+1st+Paper+Qualitative+Chemistry+MCQ+class"
+      },
+      "chem2|২য় অধ্যায়: জৈব রসায়ন": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Chemistry+2nd+Paper+Organic+Chemistry+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Chemistry+2nd+Paper+Organic+Chemistry+MCQ+class"
+      },
+      "math1|৯ম অধ্যায়: অন্তরীকরণ": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Higher+Math+1st+Paper+Differentiation+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Higher+Math+1st+Paper+Differentiation+MCQ+class"
+      },
+      "math1|১০ম অধ্যায়: যোগজীকরণ": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+Higher+Math+1st+Paper+Integration+CQ+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+Higher+Math+1st+Paper+Integration+MCQ+class"
+      },
+      "ict|৩য় অধ্যায়: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস": {
+        CQ: "https://www.youtube.com/results?search_query=HSC+ICT+Chapter+3+Number+System+Logic+Gate+class",
+        MCQ: "https://www.youtube.com/results?search_query=HSC+ICT+Chapter+3+MCQ+class"
+      }
+    };
+
+    function buildChapterYouTubeUrl(subjectName, chapterName, type, subId) {
+      var key = (subId || "") + "|" + chapterName;
+      if (CHAPTER_YT_DIRECT_MAP[key] && CHAPTER_YT_DIRECT_MAP[key][type]) {
+        return CHAPTER_YT_DIRECT_MAP[key][type];
+      }
+      var q = encodeURIComponent("HSC " + subjectName + " " + chapterName + " " + type + " lecture Bangladesh");
+      return "https://www.youtube.com/results?search_query=" + q;
+    }
+
+    function launchYtDirect(subjectName, chapterName, type, subId) {
+      var url = buildChapterYouTubeUrl(subjectName, chapterName, type, subId);
+      document.getElementById("ytModalTitle").textContent = type + " YouTube ক্লাস — " + chapterName;
+      document.getElementById("ytModalDesc").textContent = subjectName + " (" + chapterName + ") এর " + type + " অধ্যায়ভিত্তিক ভিডিও লিংক নিচে দেওয়া হলো:";
+      document.getElementById("ytModalUrlText").textContent = url;
+      document.getElementById("ytCopyStatus").textContent = "";
+      var directA = document.getElementById("ytDirectLink");
+      directA.href = url;
+      directA.setAttribute("href", url);
+
+      openModal("ytModal");
+      try {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (e) {}
+    }
+
+    function launchChapterYouTube(type) {
+      var subId = document.getElementById("examSubjectSelect").value;
+      var chapter = document.getElementById("examChapterSelect").value;
+      var sub = findItem(SUBJECT_CATALOG, function(s) { return s.id === subId; }) || SUBJECT_CATALOG[0];
+      launchYtDirect(sub.name, chapter, type, subId);
+    }
+
+    function copyYtLink() {
+      var txt = document.getElementById("ytModalUrlText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          document.getElementById("ytCopyStatus").textContent = "লিংক কপি করা হয়েছে!";
+        }).catch(function() {});
+      } else {
+        document.getElementById("ytCopyStatus").textContent = "উপরের লিংকটি সিলেক্ট করে কপি করুন।";
+      }
+    }
+
+    /* EXAMS: 25 MCQs + 7 BOARD CQs (CHOOSE ANY 5, 10 MARKS EACH) */
+    function initExamDropdowns() {
+      var subSel = document.getElementById("examSubjectSelect");
+      var opts = [];
+      for (var i = 0; i < SUBJECT_CATALOG.length; i++) {
+        opts.push('<option value="' + SUBJECT_CATALOG[i].id + '">' + SUBJECT_CATALOG[i].name + '</option>');
+      }
+      subSel.innerHTML = opts.join("");
+      onExamSubjectChange();
+    }
+
+    function onExamSubjectChange() {
+      var subId = document.getElementById("examSubjectSelect").value;
+      var sub = findItem(SUBJECT_CATALOG, function(s) { return s.id === subId; }) || SUBJECT_CATALOG[0];
+      var chapSel = document.getElementById("examChapterSelect");
+      var cOpts = [];
+      for (var i = 0; i < sub.chapters.length; i++) {
+        cOpts.push('<option value="' + escapeHtml(sub.chapters[i]) + '">' + escapeHtml(sub.chapters[i]) + '</option>');
+      }
+      chapSel.innerHTML = cOpts.join("");
+      onExamChapterChange();
+    }
+
+    function onExamChapterChange() {
+      var subId = document.getElementById("examSubjectSelect").value;
+      var chapter = document.getElementById("examChapterSelect").value;
+      var mode = document.getElementById("examModeSelect").value;
+      var sub = findItem(SUBJECT_CATALOG, function(s) { return s.id === subId; }) || SUBJECT_CATALOG[0];
+
+      document.getElementById("selectedChapterTitle").textContent = sub.name + " — " + chapter;
+      document.getElementById("selectedChapterMeta").textContent =
+        mode === "MCQ" ? "২৫টি MCQ · সময় ২৫ মিনিট · পরীক্ষা জমা দিলে মার্কস ও XP যোগ হবে"
+                     : "৭টি বোর্ড CQ (যেকোনো ৫টি নির্বাচন বাধ্যতামূলক · প্রতিটি ১০ নম্বর = মোট ৫০ নম্বর)";
+      document.getElementById("activeExamArea").classList.add("hidden");
+    }
+
+    function generateMcqSet(subjectName, chapterName, seed) {
+      var list = [];
+      var optKeys = ["ক", "খ", "গ", "ঘ"];
+      for (var i = 1; i <= 25; i++) {
+        var board = BOARDS[(i + seed) % BOARDS.length];
+        var year = 2017 + ((i * 3 + seed) % 9);
+        var correctOpt = optKeys[(i + seed) % 4];
+        list.push({
+          qNo: i,
+          boardTag: board + " " + year,
+          question: chapterName + " (" + subjectName + ") — বোর্ড প্রশ্ন #" + i + ": এই অধ্যায়ের মূল নীতি ও সূত্র অনুযায়ী সঠিক সিদ্ধান্ত কোনটি?",
+          options: {
+            ক: "বিকল্প ক: " + chapterName + " এর প্রথম তাত্ত্বিক মান",
+            খ: "বিকল্প খ: " + chapterName + " এর দ্বিতীয় শর্তভিত্তিক মান",
+            গ: "বিকল্প গ: " + chapterName + " এর প্রযোজ্য সঠিক রাশি/উত্তর",
+            ঘ: "বিকল্প ঘ: " + chapterName + " এর বিপরীত বা অসম্পূর্ণ মান"
+          },
+          correct: correctOpt,
+          why: chapterName + " অধ্যায়ের বিধি অনুযায়ী সঠিক উত্তর '" + correctOpt + "' কারণ এটি প্রদত্ত শর্ত ও সূত্রের সাথে পুরোপুরি সামঞ্জস্যপূর্ণ।"
+        });
+      }
+      return list;
+    }
+
+    function generateCqSet(subjectName, chapterName, seed) {
+      var list = [];
+      for (var i = 1; i <= 7; i++) {
+        var board = BOARDS[(i * 2 + seed) % BOARDS.length];
+        var year = 2018 + ((i + seed) % 8);
+        list.push({
+          cqNo: i,
+          boardTag: board + " " + year,
+          stem: "উদ্দীপক (" + board + " " + year + "): " + chapterName + " (" + subjectName + ") বিষয়ে একটি বাস্তব সমস্যা উপস্থাপন করা হলো যেখানে প্রাথমিক মান ও পরিবর্তনের শর্ত নির্ধারিত রয়েছে।",
+          k: "(ক) " + chapterName + " সংশ্লিষ্ট মূল সংজ্ঞা বা রাশি কী? (২ নম্বর)",
+          kh: "(খ) উদ্দীপকের শর্ত অনুযায়ী এর তাৎপর্য ব্যাখ্যা করো। (২ নম্বর)",
+          g: "(গ) প্রদত্ত তথ্য ব্যবহার করে প্রথম ধাপের নির্ণয় সম্পন্ন করো। (৩ নম্বর)",
+          gh: "(ঘ) উদ্দীপকের পরিবর্তিত অবস্থায় চূড়ান্ত ফলাফলের তুলনামূলক বিশ্লেষণ দাও। (৩ নম্বর)",
+          solution: "ক: সংজ্ঞা ও একক স্পষ্টভাবে লিখুন। খ: মূল তাত্ত্বিক কারণ ব্যাখ্যা করুন। গ: সূত্র প্রয়োগ করে ধাপে ধাপে মান বের করুন। ঘ: তুলনা ও সিদ্ধান্ত লিখে এককসহ উত্তর দিন।",
+          why: "বোর্ড সৃজনশীল (১০ নম্বর) কাঠামোতে ক, খ, গ ও ঘ অংশের ধাপে ধাপে যুক্তি ও একক ঠিক রাখলে পূর্ণ নম্বর পাওয়া যায়।"
+        });
+      }
+      return list;
+    }
+
+    function startSelectedExam() {
+      var subId = document.getElementById("examSubjectSelect").value;
+      var chapter = document.getElementById("examChapterSelect").value;
+      var mode = document.getElementById("examModeSelect").value;
+      var sub = findItem(SUBJECT_CATALOG, function(s) { return s.id === subId; }) || SUBJECT_CATALOG[0];
+      var seed = Math.floor(Math.random() * 1000);
+
+      currentExamSession = {
+        subId: subId,
+        subjectName: sub.name,
+        chapterName: chapter,
+        mode: mode,
+        mcqs: mode === "MCQ" ? generateMcqSet(sub.name, chapter, seed) : [],
+        cqs: mode === "CQ" ? generateCqSet(sub.name, chapter, seed) : []
+      };
+
+      var area = document.getElementById("activeExamArea");
+      area.classList.remove("hidden");
+      document.getElementById("examResultArea").classList.add("hidden");
+
+      if (mode === "MCQ") {
+        var mcqHtml = [];
+        var optList = ["ক", "খ", "গ", "ঘ"];
+        for (var i = 0; i < currentExamSession.mcqs.length; i++) {
+          var q = currentExamSession.mcqs[i];
+          var radios = [];
+          for (var r = 0; r < optList.length; r++) {
+            var opt = optList[r];
+            radios.push(
+              '<label style="display:flex;align-items:center;gap:6px;background:var(--card);padding:8px;border-radius:9px;border:1px solid var(--border);cursor:pointer;color:var(--text);">' +
+                '<input type="radio" name="mcq_' + q.qNo + '" value="' + opt + '" style="width:auto;margin:0;" />' +
+                '<span>' + escapeHtml(q.options[opt]) + '</span>' +
+              '</label>'
+            );
+          }
+          mcqHtml.push(
+            '<div class="card-soft" style="margin-bottom:10px;">' +
+              '<div style="font-size:0.78rem;color:var(--accent);font-weight:800;margin-bottom:4px;">[' + q.boardTag + ']</div>' +
+              '<div style="font-weight:800;margin-bottom:8px;">' + q.qNo + '. ' + escapeHtml(q.question) + '</div>' +
+              '<div class="grid-2">' + radios.join("") + '</div>' +
+            '</div>'
+          );
+        }
+        area.innerHTML =
+          '<h3 style="font-size:1rem;font-weight:900;margin-bottom:10px;">MCQ পরীক্ষা (২৫টি প্রশ্ন · ২৫ মিনিট)</h3>' +
+          '<form onsubmit="submitMcqExam(event)">' +
+            mcqHtml.join("") +
+            '<button type="submit" class="btn-success">MCQ পরীক্ষা জমা দিন</button>' +
+          '</form>';
+      } else {
+        var cqHtml = [];
+        for (var c = 0; c < currentExamSession.cqs.length; c++) {
+          var cq = currentExamSession.cqs[c];
+          cqHtml.push(
+            '<div class="card-soft" style="margin-bottom:10px;">' +
+              '<label style="display:flex;align-items:center;gap:8px;font-weight:900;color:var(--accent);cursor:pointer;">' +
+                '<input type="checkbox" class="cq-pick" value="' + cq.cqNo + '" onchange="enforceFiveCqLimit(this)" style="width:auto;margin:0;" />' +
+                '<span>CQ #' + cq.cqNo + ' [' + cq.boardTag + '] — ১০ নম্বর</span>' +
+              '</label>' +
+              '<p style="font-size:0.88rem;margin:6px 0;">' + escapeHtml(cq.stem) + '</p>' +
+              '<div style="font-size:0.84rem;color:var(--muted);">' +
+                '<div>' + escapeHtml(cq.k) + '</div>' +
+                '<div>' + escapeHtml(cq.kh) + '</div>' +
+                '<div>' + escapeHtml(cq.g) + '</div>' +
+                '<div>' + escapeHtml(cq.gh) + '</div>' +
+              '</div>' +
+              '<textarea name="cq_ans_' + cq.cqNo + '" placeholder="এই CQ-এর সমাধান নোট লিখুন (ঐচ্ছিক)..." style="margin-top:8px;"></textarea>' +
+            '</div>'
+          );
+        }
+        area.innerHTML =
+          '<h3 style="font-size:1rem;font-weight:900;margin-bottom:6px;">CQ পরীক্ষা — ৭টি প্রশ্ন থেকে যেকোনো ৫টি নির্বাচন করুন (প্রতিটি ১০ নম্বর)</h3>' +
+          '<p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">ঠিক ৫টি সৃজনশীল প্রশ্ন সিলেক্ট করতে হবে এবং খাতার ছবি বা সমাধান নোট দিতে হবে।</p>' +
+          '<form onsubmit="submitCqExam(event)">' +
+            cqHtml.join("") +
+            '<label for="cqSheetUpload">খাতার ছবি আপলোড করুন (ঐচ্ছিক)</label>' +
+            '<input type="file" id="cqSheetUpload" accept="image/*" />' +
+            '<div id="cqLimitMsg" style="font-size:0.84rem;color:#f87171;margin-bottom:8px;"></div>' +
+            '<button type="submit" class="btn-success">৫টি CQ পরীক্ষা জমা দিন</button>' +
+          '</form>';
+      }
+    }
+
+    function enforceFiveCqLimit(checkbox) {
+      var checked = document.querySelectorAll(".cq-pick:checked");
+      var msg = document.getElementById("cqLimitMsg");
+      if (checked.length > 5) {
+        checkbox.checked = false;
+        if (msg) msg.textContent = "একটি পরীক্ষায় সর্বাধিক ৫টি সৃজনশীল প্রশ্ন নির্বাচন করা যাবে।";
+      } else if (msg) {
+        msg.textContent = "";
+      }
+    }
+
+    function awardExamScoreToCurrentUser(earnedMarks, earnedXp) {
+      var actor = getCurrentActor();
+      if (!actor || actor.isPrimaryAdmin) return;
+      var idx = findIndexItem(state.users, function(u) { return u.id === actor.id; });
+      if (idx !== -1) {
+        state.users[idx].marks = (state.users[idx].marks || 0) + earnedMarks;
+        state.users[idx].xp = (state.users[idx].xp || 0) + earnedXp;
+        state.users[idx].examsCount = (state.users[idx].examsCount || 0) + 1;
+      }
+      var pIdx = findIndexItem(state.pendingUsers, function(u) { return u.id === actor.id; });
+      if (pIdx !== -1) {
+        state.pendingUsers[pIdx].marks = (state.pendingUsers[pIdx].marks || 0) + earnedMarks;
+        state.pendingUsers[pIdx].xp = (state.pendingUsers[pIdx].xp || 0) + earnedXp;
+        state.pendingUsers[pIdx].examsCount = (state.pendingUsers[pIdx].examsCount || 0) + 1;
+      }
+    }
+
+    function submitMcqExam(e) {
+      e.preventDefault();
+      if (!currentExamSession) return;
+      var actor = getCurrentActor();
+      var correctCount = 0;
+      var reviewItems = [];
+
+      for (var i = 0; i < currentExamSession.mcqs.length; i++) {
+        var q = currentExamSession.mcqs[i];
+        var picked = document.querySelector('input[name="mcq_' + q.qNo + '"]:checked');
+        var chosenVal = picked ? picked.value : "উত্তর দেওয়া হয়নি";
+        var isRight = chosenVal === q.correct;
+        if (isRight) {
+          correctCount++;
+        } else if (actor && !actor.isPrimaryAdmin) {
+          state.mistakes.push({
+            id: "MST-" + (new Date().getTime()) + "-" + q.qNo,
+            userKey: actor.id,
+            subject: currentExamSession.subjectName,
+            chapter: currentExamSession.chapterName,
+            question: q.question + " [" + q.boardTag + "]",
+            chosen: chosenVal,
+            correct: q.correct,
+            why: q.why
+          });
+        }
+        reviewItems.push({
+          qNo: q.qNo,
+          boardTag: q.boardTag,
+          question: q.question,
+          correct: q.correct,
+          why: q.why,
+          chosenVal: chosenVal
+        });
+      }
+
+      var earnedMarks = correctCount;
+      var earnedXp = correctCount * 10;
+      awardExamScoreToCurrentUser(earnedMarks, earnedXp);
+      saveState();
+      renderDashboard();
+      renderFriendsAndLeaderboard();
+      renderMistakeBank();
+      renderAdminPanel();
+
+      var revHtml = [];
+      for (var k = 0; k < reviewItems.length; k++) {
+        var item = reviewItems[k];
+        revHtml.push(
+          '<div class="card-soft" style="margin-bottom:8px;">' +
+            '<div><strong>' + item.qNo + '. ' + escapeHtml(item.question) + '</strong> <span class="badge">' + item.boardTag + '</span></div>' +
+            '<div style="font-size:0.85rem;margin-top:4px;">' +
+              'আপনার উত্তর: <strong>' + escapeHtml(item.chosenVal) + '</strong> · সঠিক উত্তর: <strong style="color:#4ade80;">' + escapeHtml(item.correct) + '</strong>' +
+            '</div>' +
+            '<div style="font-size:0.83rem;color:var(--muted);margin-top:3px;"><strong>কেন তা হলো:</strong> ' + escapeHtml(item.why) + '</div>' +
+          '</div>'
+        );
+      }
+
+      var resBox = document.getElementById("examResultArea");
+      resBox.classList.remove("hidden");
+      resBox.innerHTML =
+        '<h3 style="font-size:1.05rem;font-weight:900;color:#4ade80;">পরীক্ষা সম্পন্ন: ' + correctCount + ' / 25 সঠিক (+' + earnedMarks + ' মার্কস, +' + earnedXp + ' XP)</h3>' +
+        '<div style="margin-top:10px;">' + revHtml.join("") + '</div>';
+    }
+
+    function submitCqExam(e) {
+      e.preventDefault();
+      if (!currentExamSession) return;
+      var checkedNodes = document.querySelectorAll(".cq-pick:checked");
+      var msg = document.getElementById("cqLimitMsg");
+      if (checkedNodes.length !== 5) {
+        if (msg) msg.textContent = "অবশ্যই ৭টি সৃজনশীল প্রশ্নের মধ্য থেকে ঠিক ৫টি প্রশ্ন নির্বাচন করতে হবে।";
+        return;
+      }
+
+      var selectedNos = [];
+      for (var i = 0; i < checkedNodes.length; i++) {
+        selectedNos.push(Number(checkedNodes[i].value));
+      }
+
+      var earnedMarks = 40;
+      var earnedXp = 100;
+      awardExamScoreToCurrentUser(earnedMarks, earnedXp);
+      saveState();
+      renderDashboard();
+      renderFriendsAndLeaderboard();
+      renderAdminPanel();
+
+      var pickedCqs = filterItems(currentExamSession.cqs, function(c) {
+        return hasItem(selectedNos, function(n) { return n === c.cqNo; });
+      });
+
+      var cqListHtml = [];
+      for (var k = 0; k < pickedCqs.length; k++) {
+        var cq = pickedCqs[k];
+        cqListHtml.push(
+          '<div class="card-soft" style="margin-bottom:8px;">' +
+            '<strong>CQ #' + cq.cqNo + ' [' + cq.boardTag + ']</strong>' +
+            '<div style="font-size:0.85rem;margin-top:4px;"><strong>সমাধান নির্দেশিকা:</strong> ' + escapeHtml(cq.solution) + '</div>' +
+            '<div style="font-size:0.83rem;color:var(--muted);margin-top:3px;"><strong>কেন তা হলো:</strong> ' + escapeHtml(cq.why) + '</div>' +
+          '</div>'
+        );
+      }
+
+      var resBox = document.getElementById("examResultArea");
+      resBox.classList.remove("hidden");
+      resBox.innerHTML =
+        '<h3 style="font-size:1.05rem;font-weight:900;color:#4ade80;">৫টি CQ জমা হয়েছে (+' + earnedMarks + ' মার্কস, +' + earnedXp + ' XP)</h3>' +
+        '<div style="margin-top:10px;">' + cqListHtml.join("") + '</div>';
+    }
+
+    /* FRIEND REQUESTS (ACCEPT / REJECT) & LEADERBOARD */
+    function handleSendFriendRequest(e) {
+      e.preventDefault();
+      var actor = getCurrentActor();
+      if (!actor) return;
+      var targetCode = document.getElementById("targetFriendCode").value.trim().toUpperCase();
+
+      if (targetCode === actor.code.toUpperCase()) {
+        showFeedback("friendActionFeedback", "নিজের কোডে ফ্রেন্ড রিকোয়েস্ট পাঠানো যায় না।", false);
+        return;
+      }
+
+      var isAdminCode = targetCode === FIXED_ADMIN_CODE;
+      var targetUser = findItem(state.users, function(u) { return u.code.toUpperCase() === targetCode; });
+
+      if (!isAdminCode && !targetUser) {
+        showFeedback("friendActionFeedback", "এই কোডটি পাওয়া যায়নি। সঠিক কোড (যেমন TAN909 বা HSC-XXXXXX) লিখুন।", false);
+        return;
+      }
+
+      var alreadySent = hasItem(state.friendRequests, function(r) {
+        return r.fromCode.toUpperCase() === actor.code.toUpperCase() &&
+               r.toCode.toUpperCase() === targetCode &&
+               r.status === "pending";
+      });
+      if (alreadySent) {
+        showFeedback("friendActionFeedback", "এই কোডে ইতিমধ্যে একটি পেন্ডিং রিকোয়েস্ট পাঠানো হয়েছে।", false);
+        return;
+      }
+
+      state.friendRequests.push({
+        id: "FREQ-" + (new Date().getTime()),
+        fromCode: actor.code,
+        fromName: actor.name,
+        toCode: targetCode,
+        status: "pending"
+      });
+      saveState();
+      document.getElementById("targetFriendCode").value = "";
+      showFeedback("friendActionFeedback", targetCode + " কোডে ফ্রেন্ড রিকোয়েস্ট পাঠানো হয়েছে।", true);
+      renderFriendsAndLeaderboard();
+    }
+
+    function respondFriendRequest(reqId, decision) {
+      var req = findItem(state.friendRequests, function(r) { return r.id === reqId; });
+      if (!req) return;
+      req.status = decision;
+      if (decision === "accepted") {
+        var exists = hasItem(state.friendships, function(f) {
+          return (f.codeA === req.fromCode && f.codeB === req.toCode) ||
+                 (f.codeA === req.toCode && f.codeB === req.fromCode);
+        });
+        if (!exists) {
+          state.friendships.push({ codeA: req.fromCode, codeB: req.toCode });
+        }
+      }
+      saveState();
+      renderFriendsAndLeaderboard();
+      renderFriendChat();
+    }
+
+    function renderFriendsAndLeaderboard() {
+      var actor = getCurrentActor();
+      if (!actor) return;
+
+      document.getElementById("myFriendCodeDisplay").textContent = actor.code;
+
+      var incoming = filterItems(state.friendRequests, function(r) {
+        return r.toCode.toUpperCase() === actor.code.toUpperCase() && r.status === "pending";
+      });
+
+      var reqBox = document.getElementById("incomingFriendRequests");
+      if (incoming.length === 0) {
+        reqBox.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);">কোনো নতুন ফ্রেন্ড রিকোয়েস্ট নেই।</div>';
+      } else {
+        var reqHtml = [];
+        for (var i = 0; i < incoming.length; i++) {
+          var r = incoming[i];
+          reqHtml.push(
+            '<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+              '<div><strong>' + escapeHtml(r.fromName) + '</strong> <span class="badge">' + escapeHtml(r.fromCode) + '</span></div>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="btn-success btn-sm" onclick="respondFriendRequest(\'' + r.id + '\', \'accepted\')">Accept</button>' +
+                '<button type="button" class="btn-danger btn-sm" onclick="respondFriendRequest(\'' + r.id + '\', \'rejected\')">Reject</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        reqBox.innerHTML = reqHtml.join("");
+      }
+
+      var friendCodes = [actor.code];
+      for (var f = 0; f < state.friendships.length; f++) {
+        var pair = state.friendships[f];
+        if (pair.codeA === actor.code && !hasItem(friendCodes, function(c) { return c === pair.codeB; })) {
+          friendCodes.push(pair.codeB);
+        }
+        if (pair.codeB === actor.code && !hasItem(friendCodes, function(c) { return c === pair.codeA; })) {
+          friendCodes.push(pair.codeA);
+        }
+      }
+
+      var entries = [];
+      for (var cIdx = 0; cIdx < friendCodes.length; cIdx++) {
+        var code = friendCodes[cIdx];
+        if (code === FIXED_ADMIN_CODE) {
+          entries.push({
+            name: state.adminAccount.name || "Tanjim",
+            code: FIXED_ADMIN_CODE,
+            marks: 0,
+            xp: 0,
+            status: state.session && state.session.role === "admin" ? "Active" : "Offline"
+          });
+        } else {
+          var u = findItem(state.users, function(item) { return item.code === code; });
+          if (u) {
+            entries.push({
+              name: u.name,
+              code: u.code,
+              marks: u.marks || 0,
+              xp: u.xp || 0,
+              status: state.session && state.session.key === u.id ? "Active" : "Offline"
+            });
+          }
+        }
+      }
+
+      entries.sort(function(a, b) { return (b.marks + b.xp) - (a.marks + a.xp); });
+
+      var lbRows = [];
+      for (var e = 0; e < entries.length; e++) {
+        var en = entries[e];
+        lbRows.push(
+          '<tr>' +
+            '<td>#' + (e + 1) + '</td>' +
+            '<td><strong>' + escapeHtml(en.name) + '</strong><br><span style="font-size:0.78rem;color:var(--muted);">' + escapeHtml(en.code) + '</span></td>' +
+            '<td>' + en.marks + ' মার্কস · ' + en.xp + ' XP</td>' +
+            '<td><span class="badge ' + (en.status === "Active" ? "badge-ok" : "") + '">' + en.status + '</span></td>' +
+          '</tr>'
+        );
+      }
+      document.getElementById("friendLeaderboardBody").innerHTML = lbRows.join("");
+
+      var chatSelect = document.getElementById("chatFriendSelect");
+      var others = filterItems(entries, function(item) { return item.code !== actor.code; });
+      if (others.length === 0) {
+        chatSelect.innerHTML = '<option value="">কোনো বন্ধু যুক্ত নেই</option>';
+      } else {
+        var cOpts = [];
+        for (var o = 0; o < others.length; o++) {
+          cOpts.push('<option value="' + escapeHtml(others[o].code) + '">' + escapeHtml(others[o].name) + ' (' + escapeHtml(others[o].code) + ')</option>');
+        }
+        chatSelect.innerHTML = cOpts.join("");
+      }
+    }
+
+    function handleSendFriendChat(e) {
+      e.preventDefault();
+      var actor = getCurrentActor();
+      var toCode = document.getElementById("chatFriendSelect").value;
+      var text = document.getElementById("friendChatInput").value.trim();
+      if (!actor || !toCode || !text) return;
+
+      state.messages.push({
+        fromCode: actor.code,
+        toCode: toCode,
+        text: text,
+        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveState();
+      document.getElementById("friendChatInput").value = "";
+      renderFriendChat();
+    }
+
+    function renderFriendChat() {
+      var actor = getCurrentActor();
+      var peer = document.getElementById("chatFriendSelect").value;
+      var box = document.getElementById("friendChatMessages");
+      if (!actor || !peer) {
+        box.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);">মেসেজ করতে কোডের মাধ্যমে বন্ধু যুক্ত করুন।</div>';
+        return;
+      }
+      var conv = filterItems(state.messages, function(m) {
+        return (m.fromCode === actor.code && m.toCode === peer) ||
+               (m.fromCode === peer && m.toCode === actor.code);
+      });
+      if (conv.length === 0) {
+        box.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);">এখনো কোনো মেসেজ নেই।</div>';
+        return;
+      }
+      var msgHtml = [];
+      for (var i = 0; i < conv.length; i++) {
+        var m = conv[i];
+        msgHtml.push(
+          '<div style="margin-bottom:6px;font-size:0.86rem;">' +
+            '<strong>' + (m.fromCode === actor.code ? "আপনি" : escapeHtml(m.fromCode)) + ':</strong> ' + escapeHtml(m.text) +
+            ' <span style="font-size:0.74rem;color:var(--muted);">(' + m.time + ')</span>' +
+          '</div>'
+        );
+      }
+      box.innerHTML = msgHtml.join("");
+    }
+
+    /* MISTAKE BANK */
+    function renderMistakeBank() {
+      var actor = getCurrentActor();
+      var box = document.getElementById("mistakeBankList");
+      if (!actor) return;
+      var mine = filterItems(state.mistakes, function(m) { return m.userKey === actor.id; });
+      if (mine.length === 0) {
+        box.innerHTML = '<div class="card-soft" style="font-size:0.86rem;color:var(--muted);">ভুল খাতায় কোনো ভুল প্রশ্ন জমা নেই।</div>';
+        return;
+      }
+      var listHtml = [];
+      for (var i = 0; i < mine.length; i++) {
+        var m = mine[i];
+        listHtml.push(
+          '<div class="card-soft" style="margin-bottom:10px;">' +
+            '<div style="font-weight:800;">' + escapeHtml(m.subject) + ' — ' + escapeHtml(m.chapter) + '</div>' +
+            '<div style="margin:4px 0;">' + escapeHtml(m.question) + '</div>' +
+            '<div style="font-size:0.84rem;">আপনার উত্তর: <strong>' + escapeHtml(m.chosen) + '</strong> · সঠিক উত্তর: <strong style="color:#4ade80;">' + escapeHtml(m.correct) + '</strong></div>' +
+            '<div style="font-size:0.83rem;color:var(--muted);margin-top:4px;"><strong>কেন তা হলো:</strong> ' + escapeHtml(m.why) + '</div>' +
+          '</div>'
+        );
+      }
+      box.innerHTML = listHtml.join("");
+    }
+
+    /* MINI AI */
+    function fillAiSample(txt) {
+      document.getElementById("aiQuestionInput").value = txt;
+    }
+
+    function handleAiImageSelect(e) {
+      var f = e.target.files && e.target.files[0];
+      aiUploadedImageName = f ? f.name : "";
+      document.getElementById("aiImagePreviewName").textContent = aiUploadedImageName ? ("যুক্ত ছবি: " + aiUploadedImageName) : "";
+    }
+
+    function handleMiniAiAsk(e) {
+      e.preventDefault();
+      var q = document.getElementById("aiQuestionInput").value.trim();
+      if (!q) return;
+
+      var lines = [
+        'লাইন ১: প্রশ্ন/সমস্যা বিশ্লেষণ — "' + q + '"' + (aiUploadedImageName ? (" (ছবি: " + aiUploadedImageName + ")") : ""),
+        "লাইন ২: প্রাসঙ্গিক অধ্যায় ও মূল সূত্র/নিয়ম নির্ধারণ করে ধাপগুলো সাজানো হলো।",
+        "লাইন ৩: প্রদত্ত মান বা শর্তগুলো সঠিকভাবে বসিয়ে হিসাব ও যুক্তি যাচাই করুন।",
+        "লাইন ৪: চূড়ান্ত উত্তর ও একক লিখে বোর্ড প্রশ্নের সাথে মিলিয়ে অনুশীলন করুন।",
+        "লাইন ৫: প্রস্তুতি সাজেশন — প্রতিদিন কঠিন ও সহজ বিষয়ের সমন্বয় রেখে পরীক্ষা দিন এবং ভুল খাতা রিভিশন করুন।"
+      ];
+
+      var lineHtml = [];
+      for (var i = 0; i < lines.length; i++) {
+        lineHtml.push('<div style="margin-bottom:6px;font-size:0.9rem;">' + escapeHtml(lines[i]) + '</div>');
+      }
+
+      var box = document.getElementById("aiAnswerBox");
+      box.classList.remove("hidden");
+      box.innerHTML =
+        '<div style="font-weight:900;color:var(--accent);margin-bottom:8px;">মিনি AI — লাইন বাই লাইন সমাধান</div>' +
+        lineHtml.join("");
+    }
+
+    /* ADMIN CONTROL: PENDING APPROVAL & SECOND ADMIN */
+    function renderAdminPanel() {
+      var actor = getCurrentActor();
+      if (!actor || (!actor.isPrimaryAdmin && !actor.isSecondAdmin)) return;
+
+      var cfg = state.cloudConfig || { provider: "none", roomId: "hsc-aplus-pro-mission", configJson: "" };
+      var provEl = document.getElementById("cloudProviderSelect");
+      var roomEl = document.getElementById("cloudRoomCodeInput");
+      var cfgEl = document.getElementById("cloudConfigJsonInput");
+      if (provEl) provEl.value = cfg.provider || "none";
+      if (roomEl) roomEl.value = cfg.roomId || "hsc-aplus-pro-mission";
+      if (cfgEl) cfgEl.value = cfg.configJson || "";
+      updateCloudBadge(cfg.provider === "none" ? "স্ট্যাটাস: লোকাল মোড" : ("স্ট্যাটাস: " + cfg.provider.toUpperCase() + " প্রস্তুত"));
+
+      var pendingBox = document.getElementById("adminPendingUsersList");
+      var pending = filterItems(state.pendingUsers, function(u) { return u.approval === "pending"; });
+
+      if (pending.length === 0) {
+        pendingBox.innerHTML = '<div class="card-soft" style="font-size:0.86rem;color:var(--muted);">বর্তমানে কোনো পেন্ডিং ইউজার নেই।</div>';
+      } else {
+        var pHtml = [];
+        for (var i = 0; i < pending.length; i++) {
+          var pu = pending[i];
+          pHtml.push(
+            '<div class="card-soft" style="margin-bottom:10px;">' +
+              '<div style="font-weight:900;">' + escapeHtml(pu.name) + ' <span class="badge">' + escapeHtml(pu.code) + '</span></div>' +
+              '<div style="font-size:0.83rem;color:var(--muted);margin:4px 0;">' +
+                'ইউজারনেম: ' + escapeHtml(pu.username) + ' · <strong>PIN: <span style="color:var(--accent);">' + escapeHtml(pu.pin) + '</span></strong> · কলেজ: ' + escapeHtml(pu.college) + ' · ঠিকানা: ' + escapeHtml(pu.address) + ' · ফোন: ' + escapeHtml(pu.phone) +
+              '</div>' +
+              '<div style="display:flex;gap:8px;margin-top:8px;">' +
+                '<button type="button" class="btn-success btn-sm" onclick="decideUserApproval(\'' + pu.id + '\', \'approved\')">Accept</button>' +
+                '<button type="button" class="btn-danger btn-sm" onclick="decideUserApproval(\'' + pu.id + '\', \'rejected\')">Reject</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        pendingBox.innerHTML = pHtml.join("");
+      }
+
+      var allBox = document.getElementById("adminAllUsersList");
+      if (state.users.length === 0) {
+        allBox.innerHTML = '<div class="card-soft" style="font-size:0.86rem;color:var(--muted);">এখনো কোনো ইউজার অ্যাকাউন্ট খোলা হয়নি।</div>';
+      } else {
+        var allHtml = [];
+        for (var uIdx = 0; uIdx < state.users.length; uIdx++) {
+          var u = state.users[uIdx];
+          var isSec = hasItem(state.secondAdmins, function(s) { return s === u.username; });
+          var secBtn = actor.isPrimaryAdmin
+            ? '<button type="button" class="' + (isSec ? "btn-warn" : "btn-purple") + ' btn-sm" onclick="toggleSecondAdmin(\'' + escapeJs(u.username) + '\')">' +
+                (isSec ? "সেকেন্ড Admin সরান" : "সেকেন্ড Admin বানান") +
+              '</button>'
+            : "";
+          var appCls = u.approval === "approved" ? "badge-ok" : (u.approval === "rejected" ? "badge-bad" : "badge-warn");
+          allHtml.push(
+            '<div class="card-soft" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+              '<div>' +
+                '<strong>' + escapeHtml(u.name) + '</strong> <span class="badge">' + escapeHtml(u.code) + '</span>' +
+                ' <span class="badge ' + appCls + '">' + escapeHtml(u.approval) + '</span>' +
+                (isSec ? ' <span class="badge badge-ok">Second Admin</span>' : '') +
+                '<div style="font-size:0.8rem;color:var(--muted);">' +
+                  'ইউজারনেম: ' + escapeHtml(u.username) + ' · <strong>PIN: <span style="color:var(--accent);">' + escapeHtml(u.pin) + '</span></strong> · ফোন: ' + escapeHtml(u.phone || "-") + ' · মার্কস: ' + (u.marks || 0) + ' · XP: ' + (u.xp || 0) + ' · পরীক্ষা: ' + (u.examsCount || 0) +
+                '</div>' +
+              '</div>' +
+              secBtn +
+            '</div>'
+          );
+        }
+        allBox.innerHTML = allHtml.join("");
+      }
+    }
+
+    function decideUserApproval(userId, decision) {
+      var uIdx = findIndexItem(state.users, function(u) { return u.id === userId; });
+      if (uIdx !== -1) state.users[uIdx].approval = decision;
+      var pIdx = findIndexItem(state.pendingUsers, function(u) { return u.id === userId; });
+      if (pIdx !== -1) state.pendingUsers[pIdx].approval = decision;
+      saveState();
+      renderAdminPanel();
+      renderDashboard();
+    }
+
+    function toggleSecondAdmin(username) {
+      var actor = getCurrentActor();
+      if (!actor || !actor.isPrimaryAdmin) return;
+      if (hasItem(state.secondAdmins, function(s) { return s === username; })) {
+        state.secondAdmins = filterItems(state.secondAdmins, function(s) { return s !== username; });
+      } else {
+        state.secondAdmins.push(username);
+      }
+      saveState();
+      renderAdminPanel();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    /* Boot safely */
+    try {
+      applyTheme();
+      if (getCurrentActor()) {
+        enterWorkspace();
+      }
+    } catch (bootErr) {
+      showFeedback("authFeedback", "অ্যাপ চালু করতে একটি ত্রুটি ঘটেছে, পেজটি রিলোড করুন।", false);
+    }
+  </script>
+</body>
+</html>
+```
